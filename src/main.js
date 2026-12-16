@@ -176,6 +176,35 @@ function matcha() {
   });
   const restart = () => { clearInterval(timer); if (!REDUCED) timer = setInterval(() => go((cur + 1) % PRODUCTS.length), 5200); };
   ScrollTrigger.create({ trigger: '.matcha', start: 'top 60%', end: 'bottom 40%', onToggle: s => (s.isActive ? restart() : clearInterval(timer)) });
+  // swipe left / right to change product (vertical scrolling still works)
+  {
+    const zone = document.querySelector('.matcha__grid');
+    zone.style.touchAction = 'pan-y';
+    let x0 = null, y0 = 0, dx = 0, horiz = null;
+    const step = d => { go((cur + d + PRODUCTS.length) % PRODUCTS.length); restart(); };
+    zone.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.target.closest('a, button')) return;
+      x0 = e.clientX; y0 = e.clientY; dx = 0; horiz = null;
+    });
+    zone.addEventListener('pointermove', e => {
+      if (x0 == null) return;
+      dx = e.clientX - x0; const dy = e.clientY - y0;
+      if (horiz == null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) horiz = Math.abs(dx) > Math.abs(dy);
+      if (!horiz) return;
+      clearInterval(timer);
+      if (!busy && !REDUCED) prod.style.translate = `${dx * 0.35}px 0`;
+    });
+    const end = () => {
+      if (x0 == null) return;
+      const swiped = horiz && Math.abs(dx) > 45;
+      x0 = null;
+      if (!REDUCED) gsap.to(prod, { translate: '0px 0px', duration: 0.5, ease: 'power3.out', clearProps: 'translate' });
+      if (swiped) step(dx < 0 ? 1 : -1); else if (horiz) restart();
+    };
+    zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
+    zone.addEventListener('dragstart', e => e.preventDefault());
+  }
   document.querySelector('.matcha__grid').addEventListener('pointerenter', () => clearInterval(timer));
   document.querySelector('.matcha__grid').addEventListener('pointerleave', restart);
 
