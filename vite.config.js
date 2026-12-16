@@ -7,6 +7,8 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         branches: resolve(import.meta.dirname, 'branches.html'),
+        menu: resolve(import.meta.dirname, 'menu.html'),
+        catering: resolve(import.meta.dirname, 'catering.html'),
       },
     },
   },

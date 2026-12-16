@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu — Noora Cafe Qatar</title>
+  <meta name="description" content="Specialty coffee, matcha and fresh bakes at Noora Cafe — browse the full menu with prices." />
+  <meta name="theme-color" content="#00022C" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div id="site-header"></div>
+  <main>
+    <section class="mn-hero" data-header="dark">
+      <div class="container mn-hero__grid">
+        <div class="mn-hero__copy">
+          <h1 class="mn-hero__title">Our Menu</h1>
+          <p class="mn-hero__sub">Specialty coffee, matcha and fresh bakes — made to order at every Noora across Qatar.</p>
+          <label class="mn-search">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input type="search" id="mn-q" placeholder="Search drinks — try “latte”" autocomplete="off" aria-label="Search the menu" />
+          </label>
+        </div>
+        <div class="mn-hero__cups" aria-hidden="true">
+          <img class="mn-cup mn-cup--a" src="/img/m-spanish-latte.webp" alt="" />
+          <img class="mn-cup mn-cup--b" src="/img/m-hot-matcha.webp" alt="" />
+          <img class="mn-cup mn-cup--c" src="/img/m-red-velvet.webp" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <section class="mn-body" data-header="light">
+      <div class="mn-tabs" role="tablist" aria-label="Menu categories"><div class="container mn-tabs__row"></div></div>
+      <div class="container">
+        <div class="mn-feat" aria-label="Noora favourites"></div>
+        <div class="mn-head"><h2 class="mn-head__title">Hot Drinks</h2><span class="mn-head__count"></span></div>
+        <div class="mn-grid"></div>
+        <div class="mn-empty" hidden></div>
+        <div class="mn-cta">
+          <div><h3>Planning an event?</h3><p>From weddings to office mornings, we bring the Noora bar to you.</p></div>
+          <a href="/catering" class="btn btn--light"><span>Explore catering</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <a class="wa" href="https://wa.me/97430682006" target="_blank" rel="noopener" aria-label="Chat with Noora on WhatsApp"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.3 13.3 0 0 1-5.1-4.5c-.4-.5-1-1.5-1-2.8s.7-2 1-2.3a1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a>
+  <script type="module" src="/src/menu.js"></script>
+</body>
+</html>
