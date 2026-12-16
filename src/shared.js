@@ -115,6 +115,17 @@ export function initScroll() {
     if (!el) return;
     e.preventDefault();
     closeDrawer();
+    if (a.hasAttribute('data-dissolve') && !REDUCED) {
+      // fade out, jump to the section, fade back in (no visible scroll)
+      const html = document.documentElement;
+      html.classList.add('is-leaving');
+      setTimeout(() => {
+        lenis ? lenis.scrollTo(el, { offset: 0, immediate: true, force: true }) : el.scrollIntoView({ behavior: 'auto' });
+        ScrollTrigger.refresh();
+        requestAnimationFrame(() => requestAnimationFrame(() => html.classList.remove('is-leaving')));
+      }, 360);
+      return;
+    }
     lenis ? lenis.scrollTo(el, { offset: 0, duration: 1.4 }) : el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
   });
 }
