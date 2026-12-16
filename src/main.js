@@ -148,6 +148,15 @@ const PRODUCTS = [
   { name: 'SPANISH LATTE', img: '/img/cup-spanish.webp', kicker: 'Hot · House favourite', desc: 'Sweet, creamy and comforting — espresso with condensed milk, the Noora way.', cta: 'Order Now', glow: '#F1D7B5' },
 ];
 const START = PRODUCTS.findIndex(p => p.name === 'MATCHA BOX');
+function returnToMatcha() {
+  let flag = null; try { flag = sessionStorage.getItem('noora:return'); sessionStorage.removeItem('noora:return'); } catch {}
+  if (flag !== 'menu') return;
+  const el = document.getElementById('menu'); if (!el) return;
+  const jump = () => { lenis ? lenis.scrollTo(el, { immediate: true, force: true }) : el.scrollIntoView(); ScrollTrigger.refresh(); };
+  jump(); requestAnimationFrame(jump); setTimeout(jump, 120);
+  gsap.set(document.querySelector('.matcha__product'), { clearProps: 'all' });
+}
+addEventListener('pageshow', e => { if (e.persisted) returnToMatcha(); });
 function matcha() {
   const thumbs = document.querySelector('.matcha__thumbs'), dots = document.querySelector('.matcha__dots');
   thumbs.innerHTML = PRODUCTS.map((p, i) => `<button class="thumb ${i === START ? 'is-active' : ''}" role="tab" aria-selected="${i === START}" aria-label="${p.name}" data-cursor="View"><img src="${p.img}" alt="" loading="lazy"/></button>`).join('');
@@ -181,7 +190,16 @@ function matcha() {
     const zone = document.querySelector('.matcha__grid');
     zone.style.touchAction = 'pan-y';
     let x0 = null, y0 = 0, dx = 0, horiz = null;
-    const step = d => { go((cur + d + PRODUCTS.length) % PRODUCTS.length); restart(); };
+    const step = d => {
+      if (d > 0 && cur === PRODUCTS.length - 1) { // past the last product → open the full menu
+        clearInterval(timer);
+        try { sessionStorage.setItem('noora:return', 'menu'); } catch {}
+        if (!REDUCED) gsap.to(prod, { xPercent: -40, autoAlpha: 0, scale: 0.8, filter: 'blur(10px)', duration: 0.4, ease: 'power3.in' });
+        const a = document.createElement('a'); a.href = '/menu'; document.body.appendChild(a); a.click(); a.remove();
+        return;
+      }
+      go((cur + d + PRODUCTS.length) % PRODUCTS.length); restart();
+    };
     zone.addEventListener('pointerdown', e => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.target.closest('a, button')) return;
@@ -383,6 +401,7 @@ const intro = preload();
 initHeader(); initCursor();
 hero(intro);
 ticker(); taste(); matcha(); bar(); locations();
+returnToMatcha();
 initReveals(); initFooter(); initMagnetic();
 document.fonts?.ready.then(() => ScrollTrigger.refresh());
 addEventListener('load', () => ScrollTrigger.refresh());
