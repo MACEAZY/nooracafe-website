@@ -170,6 +170,8 @@ export function initHeader() {
 
 /* ---------- cursor + magnetic ---------- */
 export function initCursor() {
+  return; // native pointer — custom cursor disabled
+
   const c = document.querySelector('.cursor');
   if (!c || !FINE || REDUCED) { c?.remove(); return; }
   document.documentElement.classList.add('has-cursor');
