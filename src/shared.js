@@ -257,3 +257,20 @@ export function initFooter() {
     vis?.addEventListener('pointerleave', () => gsap.to(fws, { x: 0, rotate: 0, duration: 1.2, ease: 'elastic.out(1,0.5)' }));
   }
 }
+
+/* Dissolve between pages: fade the current page out, then navigate (the next page fades in via CSS) */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (a.target && a.target !== '_self') return;
+  if (a.hasAttribute('download')) return;
+  const url = new URL(a.href, location.href);
+  if (url.origin !== location.origin) return;
+  const samePage = url.pathname.replace(/\.html$|\/$/, '') === location.pathname.replace(/\.html$|\/$/, '');
+  if (samePage && (url.hash || url.search === location.search)) return;
+  e.preventDefault();
+  if (REDUCED) { location.href = url.href; return; }
+  document.documentElement.classList.add('is-leaving');
+  setTimeout(() => { location.href = url.href; }, 340);
+});
+addEventListener('pageshow', e => { if (e.persisted) document.documentElement.classList.remove('is-leaving'); });

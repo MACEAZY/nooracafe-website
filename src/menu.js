@@ -8,7 +8,7 @@ import '@fontsource/montserrat/700.css';
 import './styles.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { REDUCED, CONTACT, BRANCHES, mountChrome, initScroll, initHeader, initMagnetic, initReveals, initFooter } from './shared.js';
+import { lenis, REDUCED, CONTACT, BRANCHES, mountChrome, initScroll, initHeader, initMagnetic, initReveals, initFooter } from './shared.js';
 import { COLD, MATCHA, ICE, BREAKFAST, SWEETS, HEALTHY, GATHERING, SALADS, MERCH } from './menu-data.js';
 
 mountChrome('menu');
@@ -168,7 +168,45 @@ function fly(tile) {
   gsap.to(c, { left: t.left, top: t.top, width: 52, height: 52, borderRadius: 12, duration: 0.75, ease: 'power3.inOut', onComplete: () => c.remove() });
 }
 
-bag.addEventListener('click', () => document.querySelector('.mn2-panel').scrollIntoView({ behavior: 'smooth', block: 'center' }));
+/* ---------------- order bottom sheet (tablet + mobile) ---------------- */
+const panel = document.querySelector('.mn2-panel');
+const slot = document.createElement('div'); slot.className = 'mn2-slot';
+const scrim = document.createElement('div'); scrim.className = 'mn2-scrim';
+const sheet = document.createElement('div'); sheet.className = 'mn2-sheet';
+sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', 'Your order'); sheet.setAttribute('data-lenis-prevent', '');
+sheet.innerHTML = `<div class="mn2-sheet__bar"><span class="mn2-sheet__grip" aria-hidden="true"></span><button type="button" class="mn2-sheet__x" aria-label="Close order"><svg viewBox="0 0 24 24" width="14" height="14" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>`;
+document.body.append(scrim, sheet);
+let sheetOpen = false;
+function openSheet() {
+  if (sheetOpen) return; sheetOpen = true;
+  slot.style.height = panel.offsetHeight + 'px'; panel.before(slot); sheet.appendChild(panel); sheet.scrollTop = 0;
+  document.documentElement.classList.add('has-sheet'); lenis?.stop();
+  bag.classList.remove('is-on');
+  requestAnimationFrame(() => { scrim.classList.add('is-on'); sheet.classList.add('is-on'); });
+  sheet.querySelector('.mn2-sheet__x').focus({ preventScroll: true });
+}
+function closeSheet(then) {
+  if (!sheetOpen) return; sheetOpen = false;
+  scrim.classList.remove('is-on'); sheet.classList.remove('is-on'); sheet.style.translate = '';
+  setTimeout(() => {
+    slot.replaceWith(panel); document.documentElement.classList.remove('has-sheet'); lenis?.start();
+    bag.classList.toggle('is-on', order.size > 0 && !panelInView); bag.focus({ preventScroll: true });
+    then && then();
+  }, REDUCED ? 0 : 420);
+}
+bag.addEventListener('click', openSheet);
+scrim.addEventListener('click', () => closeSheet());
+sheet.querySelector('.mn2-sheet__x').addEventListener('click', () => closeSheet());
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheetOpen) closeSheet(); });
+// drag the grip down to dismiss
+{
+  const bar = sheet.querySelector('.mn2-sheet__bar'); let y0 = null, dy = 0;
+  bar.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; y0 = e.clientY; dy = 0; sheet.classList.add('is-drag'); bar.setPointerCapture(e.pointerId); });
+  bar.addEventListener('pointermove', e => { if (y0 == null) return; dy = Math.max(0, e.clientY - y0); sheet.style.translate = `0 ${dy}px`; });
+  const end = () => { if (y0 == null) return; y0 = null; sheet.classList.remove('is-drag'); if (dy > 90) closeSheet(); else sheet.style.translate = ''; };
+  bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+}
+matchMedia('(min-width: 1101px)').addEventListener('change', e => { if (e.matches) closeSheet(); });
 new IntersectionObserver(([en]) => { panelInView = en.isIntersecting; bag.classList.toggle('is-on', order.size > 0 && !panelInView); }, { threshold: 0.25 }).observe(document.querySelector('.mn2-panel'));
 
 /* ---------------- dates ---------------- */
@@ -185,7 +223,7 @@ const loc = $('.mn2-loc'), locBtn = $('.mn2-loc__btn'), locMenu = $('.mn2-loc__m
 locMenu.innerHTML = [`<li role="option" data-b="" aria-selected="true">All Locations</li>`, ...BRANCHES.map(b => `<li role="option" data-b="${esc(b.name)}" aria-selected="false"><span>${esc(b.name)}</span><small>${esc(b.area)}</small></li>`)].join('');
 function toggleLoc(open = locMenu.hidden) {
   if (open === !locMenu.hidden) return;
-  locMenu.hidden = !open; locBtn.setAttribute('aria-expanded', open); loc.classList.toggle('is-open', open);
+  locMenu.hidden = !open; locBtn.setAttribute('aria-expanded', open); loc.classList.toggle('is-open', open); document.documentElement.classList.toggle('loc-open', open);
   if (open) gsap.fromTo(locMenu, { y: -6, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.3, ease: 'power3.out' });
 }
 locBtn.addEventListener('click', e => { e.stopPropagation(); toggleLoc(); });
@@ -212,6 +250,7 @@ proceed.addEventListener('click', e => {
   if (!order.size) return;
   if (!branch) {
     support.textContent = 'Choose a pickup branch above first.'; support.classList.add('is-warn');
+    if (sheetOpen) { closeSheet(() => { locBtn.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' }); setTimeout(() => toggleLoc(true), 450); }); return; }
     toggleLoc(true); gsap.fromTo(locBtn, { x: -5 }, { x: 0, duration: 0.6, ease: 'elastic.out(1,0.3)' }); return;
   }
   const all = [...order.values()], total = all.reduce((s, o) => s + o.p * o.qty, 0);
