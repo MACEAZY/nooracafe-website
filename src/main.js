@@ -141,20 +141,21 @@ function taste() {
 
 /* ================= MATCHA / PRODUCT SWITCHER ================= */
 const PRODUCTS = [
-  { name: 'MATCHA BOX', img: '/img/matcha-box.webp', kicker: 'Signature · To share', desc: 'A chilled assortment of Noora Café’s bottled matcha drinks, packed on ice and ready to share.', cta: 'QAR 300 | Order Now', glow: '#ffffff' },
   { name: 'ESPRESSO', img: '/img/cup-espresso.webp', kicker: 'Hot · Classic', desc: 'Our specialty roast pulled short and intense, crowned with a velvety golden crema.', cta: 'Order Now', glow: '#C98B4E' },
+  { name: 'MATCHA BOX', img: '/img/matcha-box.webp', kicker: 'Signature · To share', desc: 'A chilled assortment of Noora Café’s bottled matcha drinks, packed on ice and ready to share.', cta: 'QAR 300 | Order Now', glow: '#ffffff' },
   { name: 'AMERICANO', img: '/img/cup-americano.webp', kicker: 'Hot · Bold', desc: 'A clean, bold espresso lengthened with hot water for slow, mindful sipping.', cta: 'Order Now', glow: '#8C5A3C' },
   { name: 'LATTE', img: '/img/cup-latte.webp', kicker: 'Hot · Creamy', desc: 'Silky steamed milk folded into espresso and finished with hand-poured latte art.', cta: 'Order Now', glow: '#E7C9A0' },
   { name: 'SPANISH LATTE', img: '/img/cup-spanish.webp', kicker: 'Hot · House favourite', desc: 'Sweet, creamy and comforting — espresso with condensed milk, the Noora way.', cta: 'Order Now', glow: '#F1D7B5' },
 ];
+const START = PRODUCTS.findIndex(p => p.name === 'MATCHA BOX');
 function matcha() {
   const thumbs = document.querySelector('.matcha__thumbs'), dots = document.querySelector('.matcha__dots');
-  thumbs.innerHTML = PRODUCTS.map((p, i) => `<button class="thumb ${i === 0 ? 'is-active' : ''}" role="tab" aria-selected="${i === 0}" aria-label="${p.name}" data-cursor="View"><img src="${p.img}" alt="" loading="lazy"/></button>`).join('');
-  dots.innerHTML = PRODUCTS.map((_, i) => `<i class="${i === 0 ? 'is-on' : ''}"></i>`).join('');
+  thumbs.innerHTML = PRODUCTS.map((p, i) => `<button class="thumb ${i === START ? 'is-active' : ''}" role="tab" aria-selected="${i === START}" aria-label="${p.name}" data-cursor="View"><img src="${p.img}" alt="" loading="lazy"/></button>`).join('');
+  dots.innerHTML = PRODUCTS.map((_, i) => `<i class="${i === START ? 'is-on' : ''}"></i>`).join('');
   const prod = document.querySelector('.matcha__product'), title = document.querySelector('.matcha__title-inner');
   const desc = document.querySelector('.matcha__desc'), cta = document.querySelector('.matcha__order span');
   const rows = document.querySelectorAll('.matcha__row span');
-  let cur = 0, busy = false, timer;
+  let cur = START, busy = false, timer;
   function go(i) {
     if (i === cur || busy) return; busy = true;
     const p = PRODUCTS[i], dirn = i > cur ? 1 : -1; cur = i;
