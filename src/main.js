@@ -154,7 +154,7 @@ function returnToMatcha() {
   const el = document.getElementById('menu'); if (!el) return;
   const jump = () => { lenis ? lenis.scrollTo(el, { immediate: true, force: true }) : el.scrollIntoView(); ScrollTrigger.refresh(); };
   jump(); requestAnimationFrame(jump); setTimeout(jump, 120);
-  gsap.set(document.querySelector('.matcha__product'), { clearProps: 'all' });
+  gsap.set(document.querySelector('.matcha__product'), { clearProps: 'translate,opacity,visibility' });
 }
 addEventListener('pageshow', e => { if (e.persisted) returnToMatcha(); });
 function matcha() {
@@ -165,11 +165,23 @@ function matcha() {
   const desc = document.querySelector('.matcha__desc'), cta = document.querySelector('.matcha__order span');
   const rows = document.querySelectorAll('.matcha__row span');
   let cur = START, busy = false, timer;
-  function go(i) {
+  function go(i, swipe = 0) {
     if (i === cur || busy) return; busy = true;
-    const p = PRODUCTS[i], dirn = i > cur ? 1 : -1; cur = i;
+    const p = PRODUCTS[i], dirn = swipe || (i > cur ? 1 : -1); cur = i;
     thumbs.querySelectorAll('.thumb').forEach((t, k) => { t.classList.toggle('is-active', k === i); t.setAttribute('aria-selected', k === i); });
     dots.querySelectorAll('i').forEach((d, k) => d.classList.toggle('is-on', k === i));
+    if (swipe) { // plain slide, continuing from the finger
+      const w = prod.closest('.matcha__stage').offsetWidth || innerWidth;
+      const swap = () => { prod.src = p.img; prod.alt = `Noora ${p.name.toLowerCase()}`; title.textContent = p.name; desc.textContent = p.desc; cta.textContent = p.cta; rows.forEach(r => (r.textContent = p.name)); };
+      gsap.timeline({ onComplete: () => { busy = false; gsap.set(prod, { clearProps: 'translate' }); } })
+        .to(prod, { translate: `${-dirn * w}px 0px`, duration: 0.28, ease: 'power1.in' })
+        .to([title, desc], { autoAlpha: 0, duration: 0.2, ease: 'none' }, 0)
+        .to('.matcha__glow', { backgroundColor: p.glow, duration: 0.6 }, 0)
+        .add(swap)
+        .fromTo(prod, { translate: `${dirn * w}px 0px` }, { translate: '0px 0px', duration: 0.45, ease: 'power2.out' })
+        .to([title, desc], { autoAlpha: 1, duration: 0.3, ease: 'none' }, '<0.1');
+      return;
+    }
     const tl = gsap.timeline({ onComplete: () => (busy = false) });
     tl.to(prod, { xPercent: -40 * dirn, rotate: -14 * dirn, scale: 0.75, autoAlpha: 0, filter: 'blur(10px)', duration: 0.5, ease: 'power3.in' })
       .to([title, desc], { yPercent: -110, autoAlpha: 0, duration: 0.4, ease: 'power3.in', stagger: 0.04 }, 0)
@@ -194,11 +206,11 @@ function matcha() {
       if (d > 0 && cur === PRODUCTS.length - 1) { // past the last product → open the full menu
         clearInterval(timer);
         try { sessionStorage.setItem('noora:return', 'menu'); } catch {}
-        if (!REDUCED) gsap.to(prod, { xPercent: -40, autoAlpha: 0, scale: 0.8, filter: 'blur(10px)', duration: 0.4, ease: 'power3.in' });
+        if (!REDUCED) gsap.to(prod, { translate: `${-innerWidth}px 0px`, duration: 0.3, ease: 'power1.in' });
         const a = document.createElement('a'); a.href = '/menu'; document.body.appendChild(a); a.click(); a.remove();
         return;
       }
-      go((cur + d + PRODUCTS.length) % PRODUCTS.length); restart();
+      go((cur + d + PRODUCTS.length) % PRODUCTS.length, d); restart();
     };
     zone.addEventListener('pointerdown', e => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -211,13 +223,13 @@ function matcha() {
       if (horiz == null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) horiz = Math.abs(dx) > Math.abs(dy);
       if (!horiz) return;
       clearInterval(timer);
-      if (!busy && !REDUCED) prod.style.translate = `${dx * 0.35}px 0`;
+      if (!busy && !REDUCED) prod.style.translate = `${dx}px 0`;
     });
     const end = () => {
       if (x0 == null) return;
       const swiped = horiz && Math.abs(dx) > 45;
       x0 = null;
-      if (!REDUCED) gsap.to(prod, { translate: '0px 0px', duration: 0.5, ease: 'power3.out', clearProps: 'translate' });
+      if (!swiped && !REDUCED) gsap.to(prod, { translate: '0px 0px', duration: 0.4, ease: 'power3.out', clearProps: 'translate' });
       if (swiped) step(dx < 0 ? 1 : -1); else if (horiz) restart();
     };
     zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
