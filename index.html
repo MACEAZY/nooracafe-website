@@ -52,19 +52,14 @@
 
     <!-- GREAT TASTE -->
     <section class="taste" id="taste">
-      <div class="taste__bgword" aria-hidden="true">TASTE</div>
       <div class="container taste__grid">
         <div class="taste__art">
-          <div class="taste__halo"></div>
-          <div class="taste__cup" role="img" aria-label="Hand-lettered artwork: Noora Cafe is always good"><img src="/img/always-good-1.webp" alt="" loading="lazy" /><img src="/img/always-good-2.webp" alt="" loading="lazy" /></div>
+          <img class="taste__cup" src="/img/always-good.webp" alt="Hand-lettered artwork: Noora Cafe is always good" width="880" height="1042" loading="lazy" />
         </div>
         <div class="taste__copy">
           <h2 class="taste__title split-chars">GREAT TASTE</h2>
           <p class="taste__lead scrub-words">Noora Cafe is dedicated to bringing you the finest selection of freshly baked pastries and gourmet coffee.</p>
           <p class="taste__body reveal-up">Our passion for quality and taste is evident in every bite and sip. Indulge in our delectable treats and energizing brews, carefully crafted to elevate your dining experience.</p>
-          <div class="taste__pills reveal-up">
-            <span class="pill">Baked fresh</span><span class="pill">Specialty roast</span><span class="pill">8 branches</span>
-          </div>
         </div>
       </div>
     </section>
@@ -140,27 +135,25 @@
           <img class="loc__scene" src="/img/scene.webp" alt="Doha West Bay skyline with a winding elevated road" loading="lazy" />
         </div>
         <div class="loc__fade"></div>
-        <div class="loc__stage loc__stage--fg">
-          <div class="loc__truck"><img src="/img/truck.webp" alt="Noora Cafe delivery truck" /></div>
-          <img class="loc__box b1" src="/img/box.webp" alt="" aria-hidden="true" />
-          <img class="loc__box b2" src="/img/box.webp" alt="" aria-hidden="true" />
-          <img class="loc__box b3" src="/img/box.webp" alt="" aria-hidden="true" />
-          <img class="loc__box b4" src="/img/box.webp" alt="" aria-hidden="true" />
-        </div>
         <div class="container loc__content">
           <h2 class="loc__title">Noora is always<br />around the corner.</h2>
           <p class="loc__body">Eight branches across Qatar, from West Bay to Al Wakra. Find your nearest Noora for freshly baked pastries and specialty coffee.</p>
           <div class="loc__ctas">
             <a href="/branches" class="btn btn--navy btn--arrow magnetic" data-cursor="Go"><span>View all branches</span><i class="btn__arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
-            <a href="/branches#nearest" class="link-u loc__near"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M3 11l18-8-8 18-2-8-8-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Find the nearest one</span></a>
+            <a href="/branches#nearest" class="link-u loc__near" data-locate><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M3 11l18-8-8 18-2-8-8-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Find the nearest one</span></a>
           </div>
           <div class="loc__chips"></div>
         </div>
         <div class="phone" aria-label="Map of Noora branches">
-          <img class="loc__box b5" src="/img/box.webp" alt="" aria-hidden="true" />
           <div class="phone__screen">
             <div class="phone__status"><span>9:41</span><i class="phone__island"></i><span class="phone__icons"><b></b><b></b><b></b></span></div>
-            <div class="phone__search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Noora branches near you</div>
+            <form class="phone__search" role="search" autocomplete="off">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <label class="sr-only" for="loc-q">Enter your location</label>
+              <input id="loc-q" class="phone__input" type="search" placeholder="Noora branches near you" enterkeyhint="search" />
+              <button type="button" class="phone__locate" aria-label="Use my current location" data-cursor="Locate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none"><path d="M3 11l18-8-8 18-2-8-8-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+              <div class="phone__results" role="listbox" aria-label="Closest branches"></div>
+            </form>
             <svg class="map" viewBox="0 0 306 652" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <path d="M306 0 H250 C246 60 262 110 240 170 C222 220 236 262 222 300 C210 330 186 338 190 372 C194 410 232 424 226 470 C220 520 196 560 214 652 H306 Z" fill="#CFE2EE"/>
               <g stroke="#fff" stroke-linecap="round" fill="none">
@@ -170,19 +163,17 @@
                 <path d="M90 300 C80 360 60 420 20 470" stroke-width="3"/><path d="M190 372 C160 300 150 250 150 180" stroke-width="3"/>
               </g>
               <g fill="#DCEBD3"><rect x="60" y="180" width="46" height="34" rx="8"/><rect x="128" y="420" width="38" height="44" rx="8"/><rect x="20" y="330" width="40" height="30" rx="8"/></g>
-              <path class="map__route" fill="none" stroke="#8CCB5E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d=""/>
+                            <g class="map__me"></g>
               <g class="map__pins"></g>
-              <g class="map__labels"></g>
             </svg>
-            <div class="phone__card">
+            <div class="phone__card" aria-live="polite">
               <span class="phone__card-k">NEXT STOP</span>
-              <strong class="phone__card-t">Noora Cafe, Al Dafna</strong>
-              <span class="phone__card-s"><b class="phone__card-n">1</b> of 8 branches across Qatar</span>
-              <a href="/branches" class="phone__card-btn">Get directions</a>
+              <strong class="phone__card-t">Noora Cafe, Al Gharafa</strong>
+              <span class="phone__card-s">1 of 8 branches across Qatar</span>
+              <a href="#" class="phone__card-btn" target="_blank" rel="noopener">Get directions</a>
             </div>
           </div>
         </div>
-        <div class="loc__progress" aria-hidden="true"><span></span></div>
       </div>
     </section>
   </main>

@@ -135,19 +135,11 @@ function taste() {
   const lead = document.querySelector('.scrub-words');
   lead.innerHTML = lead.textContent.trim().split(/\s+/).map(w => `<span class="sw">${w}</span>`).join(' ');
   gsap.fromTo(lead.querySelectorAll('.sw'), { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: lead, start: 'top 80%', end: 'bottom 45%', scrub: true } });
-  gsap.fromTo('.taste__cup', { rotate: -16, scale: 0.78, yPercent: 18 }, { rotate: 0, scale: 1, yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.taste', start: 'top bottom', end: 'bottom 30%', scrub: 1 } });
-  gsap.fromTo('.taste__halo', { scale: 0.4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, ease: 'none', scrollTrigger: { trigger: '.taste', start: 'top 85%', end: 'center center', scrub: 1 } });
-  gsap.fromTo('.taste__bgword', { xPercent: 12 }, { xPercent: -28, ease: 'none', scrollTrigger: { trigger: '.taste', start: 'top bottom', end: 'bottom top', scrub: true } });
-  if (FINE && !REDUCED) {
-    const art = document.querySelector('.taste__art'), cup = art.querySelector('.taste__cup');
-    art.addEventListener('pointermove', e => { const r = art.getBoundingClientRect(); gsap.to(cup, { rotateY: ((e.clientX - r.left) / r.width - 0.5) * 22, rotateX: -((e.clientY - r.top) / r.height - 0.5) * 18, duration: 0.8, ease: 'power3' }); });
-    art.addEventListener('pointerleave', () => gsap.to(cup, { rotateY: 0, rotateX: 0, duration: 1.2, ease: 'elastic.out(1,0.5)' }));
-  }
 }
 
 /* ================= MATCHA / PRODUCT SWITCHER ================= */
 const PRODUCTS = [
-  { name: 'MATCHA BOX', img: '/img/matcha-box.webp', kicker: 'Signature · To share', desc: 'A chilled assortment of Noora Café’s bottled matcha drinks, packed on ice and ready to share.', cta: 'QAR 300 | Order Now', glow: '#9DE57B' },
+  { name: 'MATCHA BOX', img: '/img/matcha-box.webp', kicker: 'Signature · To share', desc: 'A chilled assortment of Noora Café’s bottled matcha drinks, packed on ice and ready to share.', cta: 'QAR 300 | Order Now', glow: '#ffffff' },
   { name: 'ESPRESSO', img: '/img/cup-espresso.webp', kicker: 'Hot · Classic', desc: 'Our specialty roast pulled short and intense, crowned with a velvety golden crema.', cta: 'Order Now', glow: '#C98B4E' },
   { name: 'AMERICANO', img: '/img/cup-americano.webp', kicker: 'Hot · Bold', desc: 'A clean, bold espresso lengthened with hot water for slow, mindful sipping.', cta: 'Order Now', glow: '#8C5A3C' },
   { name: 'LATTE', img: '/img/cup-latte.webp', kicker: 'Hot · Creamy', desc: 'Silky steamed milk folded into espresso and finished with hand-poured latte art.', cta: 'Order Now', glow: '#E7C9A0' },
@@ -220,99 +212,138 @@ function bar() {
   });
 }
 
-/* ================= LOCATIONS (scroll-driven truck) ================= */
-// Truck anchor points along the road (stage %: x, y = bottom centre, s = scale), one per branch.
-// right-hand lane of the elevated road (between the dashed line and the yellow edge), measured on the 1440×900 scene
-const ROAD = [[44, 91.8, 1.0], [48.5, 89.4, 0.93], [52.5, 87.5, 0.86], [56, 85.8, 0.8], [59.5, 84.3, 0.74], [62.5, 82.9, 0.69], [65, 81.6, 0.65], [67, 80.6, 0.61]];
-const TRUCK_BASE_ANGLE = -14; // slope of the truck's side panel in the render (deg)
-function catmull(p0, p1, p2, p3, t) {
-  const t2 = t * t, t3 = t2 * t;
-  return p1.map((_, k) => 0.5 * ((2 * p1[k]) + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3));
+/* ================= LOCATIONS (interactive branch map) ================= */
+const gmaps = b => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Noora Cafe ' + b.full + ', ' + b.area + ', Qatar')}`;
+const kmBetween = (a, b) => { // haversine
+  const R = 6371, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r;
+  const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+};
+// common Qatar areas, used when the online lookup is unavailable
+const PLACES = {
+  'west bay': [25.3215, 51.5300], 'dafna': [25.3203, 51.5310], 'corniche': [25.2940, 51.5330], 'the pearl': [25.3710, 51.5510], 'lusail': [25.4200, 51.4900],
+  'katara': [25.3600, 51.5260], 'msheireb': [25.2860, 51.5260], 'souq waqif': [25.2870, 51.5330], 'al sadd': [25.2840, 51.4950], 'bin mahmoud': [25.2800, 51.5100],
+  'al waab': [25.2600, 51.4650], 'aspire': [25.2630, 51.4440], 'villaggio': [25.2600, 51.4430], 'education city': [25.3140, 51.4400], 'al rayyan': [25.2920, 51.4240],
+  'al gharafa': [25.3460, 51.4460], 'gharafa': [25.3460, 51.4460], 'duhail': [25.3720, 51.4910], 'udst': [25.3720, 51.4910], 'umm salal': [25.4100, 51.4000],
+  'al kheesa': [25.3960, 51.4700], 'al khor': [25.6830, 51.4970], 'al wakra': [25.1710, 51.6030], 'wakra': [25.1710, 51.6030], 'al thumama': [25.2350, 51.5450],
+  'old airport': [25.2500, 51.5550], 'hamad airport': [25.2730, 51.6080], 'airport': [25.2730, 51.6080], 'al hilal': [25.2600, 51.5450], 'najma': [25.2730, 51.5480],
+  'mansoura': [25.2780, 51.5340], 'madinat khalifa': [25.3270, 51.4800], 'al markhiya': [25.3360, 51.4900], 'onaiza': [25.3400, 51.5200], 'al mamoura': [25.2520, 51.5000],
+  'ain khaled': [25.2250, 51.4650], 'al wukair': [25.1500, 51.5350], 'mesaimeer': [25.2200, 51.5200], 'commercial avenue': [25.3370, 51.4640], 'al aziziya': [25.2470, 51.4570],
+};
+function lookupLocal(q) {
+  const k = q.toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+  for (const [name, geo] of Object.entries(PLACES)) if (k.includes(name) || name.includes(k)) return { geo, label: name.replace(/\b\w/g, c => c.toUpperCase()) };
+  return null;
 }
-function roadAt(u) { // u in [0, N-1]
-  const N = ROAD.length, i = Math.min(N - 2, Math.floor(u)), f = u - i;
-  return catmull(ROAD[Math.max(0, i - 1)], ROAD[i], ROAD[i + 1], ROAD[Math.min(N - 1, i + 2)], f);
+async function geocode(q) {
+  try {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 4500);
+    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=qa&accept-language=en&q=${encodeURIComponent(q)}`, { signal: ctl.signal, headers: { Accept: 'application/json' } });
+    clearTimeout(t);
+    const j = await r.json();
+    if (j[0]) return { geo: [parseFloat(j[0].lat), parseFloat(j[0].lon)], label: j[0].display_name.split(',').slice(0, 2).join(', ') };
+  } catch (e) { /* fall back to the local list */ }
+  return lookupLocal(q);
 }
+// least-squares affine fit: real lat/lng -> illustrated map coordinates (from the 8 branches)
+function fitAffine() {
+  const A = BRANCHES.map(b => [b.geo[1], b.geo[0], 1]);
+  const solve = col => {
+    const M = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], v = [0, 0, 0];
+    A.forEach((row, i) => { for (let r = 0; r < 3; r++) { v[r] += row[r] * BRANCHES[i].map[col]; for (let c = 0; c < 3; c++) M[r][c] += row[r] * row[c]; } });
+    for (let k = 0; k < 3; k++) { let p = k; for (let r = k + 1; r < 3; r++) if (Math.abs(M[r][k]) > Math.abs(M[p][k])) p = r; [M[k], M[p]] = [M[p], M[k]]; [v[k], v[p]] = [v[p], v[k]];
+      for (let r = 0; r < 3; r++) if (r !== k) { const f = M[r][k] / M[k][k]; for (let c = k; c < 3; c++) M[r][c] -= f * M[k][c]; v[r] -= f * v[k]; } }
+    return v.map((x, k) => x / M[k][k]);
+  };
+  const cx = solve(0), cy = solve(1);
+  return g => [cx[0] * g[1] + cx[1] * g[0] + cx[2], cy[0] * g[1] + cy[1] * g[0] + cy[2]];
+}
+
 function locations() {
   const chips = document.querySelector('.loc__chips');
-  chips.innerHTML = BRANCHES.map((b, i) => `<a href="/branches#${slug(b.name)}" class="chip ${i === 0 ? 'is-active' : ''}">${ICON.pin}<span>${b.full}</span></a>`).join('');
-  const pinsG = document.querySelector('.map__pins');
-  pinsG.innerHTML = BRANCHES.map((b, i) => `<g class="mpin ${i === 0 ? 'is-active' : ''}" transform="translate(${b.map[0]} ${b.map[1]})"><circle class="mpin__halo" r="20" fill="#9DE57B" opacity=".35"/><g class="mpin__body"><path d="M0 0s-12-10.6-12-20a12 12 0 0 1 24 0c0 9.4-12 20-12 20z" fill="#00022C"/><circle cy="-20" r="5" fill="#fff"/></g></g>`).join('');
-  const route = document.querySelector('.map__route');
-  route.setAttribute('d', 'M' + BRANCHES.map(b => b.map.join(' ')).join(' L'));
-  const total = route.getTotalLength();
-  const cum = [0]; for (let i = 1; i < BRANCHES.length; i++) { const a = BRANCHES[i - 1].map, b = BRANCHES[i].map; cum.push(cum[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
-  route.style.strokeDasharray = total; route.style.strokeDashoffset = total;
-
-  const truck = document.querySelector('.loc__truck'), stage = document.querySelector('.loc__stage');
-  const cardT = document.querySelector('.phone__card-t'), cardN = document.querySelector('.phone__card-n'), cardK = document.querySelector('.phone__card-k');
-  const pins = [...pinsG.querySelectorAll('.mpin')], chipEls = [...chips.children];
-  let active = -1;
-  const N = ROAD.length;
-  const labelsEl = document.createElement('div'); labelsEl.className = 'map__tags'; document.querySelector('.phone__screen').appendChild(labelsEl);
-  labelsEl.innerHTML = '<span class="map__tag map__tag--here"></span><span class="map__tag map__tag--next"></span>';
-  const tagHere = labelsEl.children[0], tagNext = labelsEl.children[1];
-  const putTag = (el, b, txt, side) => {
-    el.textContent = txt; el.style.left = (b.map[0] / 306 * 100) + '%'; el.style.top = (b.map[1] / 652 * 100) + '%';
-    gsap.set(el, side === 'left' ? { xPercent: -100, x: -12, yPercent: -60, transformOrigin: 'right center' } : { xPercent: 0, x: 12, yPercent: -100, transformOrigin: 'left bottom' });
+  chips.innerHTML = BRANCHES.map((b, i) => `<button type="button" class="chip" data-i="${i}">${ICON.pin}<span>${b.full}</span></button>`).join('');
+  const pinsG = document.querySelector('.map__pins'), meG = document.querySelector('.map__me');
+  pinsG.innerHTML = BRANCHES.map((b, i) => `<g class="mpin" data-i="${i}" tabindex="0" role="button" aria-label="${b.full}" transform="translate(${b.map[0]} ${b.map[1]})"><circle class="mpin__hit" r="22" cy="-16" fill="transparent"/><circle class="mpin__halo" r="20" fill="#281A39" opacity=".25"/><g class="mpin__body"><path d="M0 0s-12-10.6-12-20a12 12 0 0 1 24 0c0 9.4-12 20-12 20z" fill="#00022C"/><circle cy="-20" r="5" fill="#fff"/></g></g>`).join('');
+  const screen = document.querySelector('.phone__screen');
+  const tags = document.createElement('div'); tags.className = 'map__tags'; screen.appendChild(tags);
+  tags.innerHTML = '<span class="map__tag map__tag--hover"></span><span class="map__tag map__tag--sel"></span><span class="map__tag map__tag--me"></span>';
+  const [tagHover, tagSel, tagMe] = tags.children;
+  const putTag = (el, xy, txt) => {
+    el.textContent = txt; el.style.left = (xy[0] / 306 * 100) + '%'; el.style.top = (xy[1] / 652 * 100) + '%';
+    el.classList.toggle('is-left', xy[0] > 160); el.classList.toggle('is-below', xy[1] < 175); el.classList.add('is-on');
   };
-  function setActive(i) {
-    if (i === active) return; active = i;
-    const cur = BRANCHES[i], nxt = BRANCHES[i + 1];
-    putTag(tagHere, cur, `You are here · ${cur.name.replace('The ', '')}`, cur.map[0] > 150 ? 'left' : 'right');
-    if (nxt) {
-      const hs = cur.map[0] > 150 ? 'left' : 'right'; let ns = nxt.map[0] > 150 ? 'left' : 'right';
-      if (ns === hs && Math.abs(nxt.map[1] - cur.map[1]) < 40) ns = hs === 'left' ? 'right' : 'left';
-      putTag(tagNext, nxt, `Next stop · ${nxt.name.replace('The ', '')}`, ns); tagNext.style.opacity = 1;
-    } else tagNext.style.opacity = 0;
-    gsap.fromTo([tagHere, tagNext], { scale: 0.7, autoAlpha: 0 }, { scale: 1, autoAlpha: (k) => (k === 1 && !nxt ? 0 : 1), duration: 0.5, ease: 'back.out(2)', stagger: 0.08 });
-    pins.forEach((p, k) => { p.classList.toggle('is-active', k === i); p.classList.toggle('is-done', k < i); });
-    chipEls.forEach((c, k) => c.classList.toggle('is-active', k === i));
-    const b = BRANCHES[i];
-    gsap.timeline().to('.phone__card-t, .phone__card-s', { yPercent: -40, autoAlpha: 0, duration: 0.18, ease: 'power2.in' })
-      .add(() => { const nb = BRANCHES[Math.min(N - 1, i + 1)]; cardT.textContent = `Noora Cafe, ${i === N - 1 ? b.name : nb.name}`; cardN.textContent = i + 1; cardK.textContent = i === N - 1 ? 'FINAL STOP' : 'NEXT STOP'; })
-      .fromTo('.phone__card-t, .phone__card-s', { yPercent: 40 }, { yPercent: 0, autoAlpha: 1, duration: 0.4, ease: 'expo.out' });
-  }
-  function place(u) {
-    const [x, y, s] = roadAt(u);
-    const w = stage.clientWidth, h = stage.clientHeight;
-    const px = (x / 100) * w, py = (y / 100) * h;
-    // align the truck with the lane direction at this point of the road
-    const a = roadAt(Math.max(0, u - 0.05)), b = roadAt(Math.min(N - 1, u + 0.05));
-    const ang = Math.atan2((b[1] - a[1]) * h, (b[0] - a[0]) * w) * 180 / Math.PI;
-    const rot = gsap.utils.clamp(-16, 9, ang - TRUCK_BASE_ANGLE);
-    gsap.set(truck, { x: px, y: py, xPercent: -70, yPercent: -88, scale: s, rotate: rot });
-  }
-  // eased progress: dwell at each branch, glide between
-  const dwell = p => { const t = p * (N - 1), i = Math.floor(t), f = t - i; const e = gsap.utils.clamp(0, 1, (f - 0.18) / 0.64); return Math.min(N - 1, i + (e * e * (3 - 2 * e))); };
-  place(0); setActive(0);
+  const cardK = document.querySelector('.phone__card-k'), cardT = document.querySelector('.phone__card-t'), cardS = document.querySelector('.phone__card-s'), cardBtn = document.querySelector('.phone__card-btn');
+  const pins = [...pinsG.querySelectorAll('.mpin')], chipEls = [...chips.children];
+  const toMap = fitAffine();
+  let active = -1, me = null;
 
-  const mm = gsap.matchMedia();
-  mm.add({ desk: '(min-width: 901px)', mob: '(max-width: 900px)', reduce: '(prefers-reduced-motion: reduce)' }, ctx => {
-    const st = ScrollTrigger.create({
-      trigger: '.loc', pin: '.loc__pin', start: 'top top', end: () => '+=' + innerHeight * (ctx.conditions.mob ? 3.2 : 4), scrub: ctx.conditions.reduce ? true : 1.1, anticipatePin: 1,
-      onUpdate: s => {
-        const u = dwell(s.progress);
-        place(u); setActive(Math.round(u));
-        const k = Math.floor(u), f = u - k;
-        const len = k >= N - 1 ? cum[N - 1] : cum[k] + (cum[k + 1] - cum[k]) * f;
-        route.style.strokeDashoffset = total - len;
-        gsap.set('.loc__progress span', { scaleX: s.progress });
-      },
-    });
-    gsap.fromTo('.loc__scene', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.loc', start: 'top top', end: () => st.end, scrub: true } });
-    return () => st.kill();
+  function select(i, { label = 'SELECTED BRANCH', note } = {}) {
+    const b = BRANCHES[i]; active = i;
+    pins.forEach((p, k) => p.classList.toggle('is-active', k === i));
+    chipEls.forEach((c, k) => { c.classList.toggle('is-active', k === i); c.setAttribute('aria-pressed', k === i); });
+    putTag(tagSel, b.map, b.full);
+    cardBtn.href = gmaps(b); cardBtn.setAttribute('aria-label', `Get directions to Noora Cafe, ${b.full} in Google Maps`);
+    gsap.timeline().to([cardT, cardS, cardK], { yPercent: -40, autoAlpha: 0, duration: 0.16, ease: 'power2.in' })
+      .add(() => { cardK.textContent = label; cardT.textContent = `Noora Cafe, ${b.full}`; cardS.textContent = note || `${b.area} · ${i + 1} of 8 branches across Qatar`; })
+      .fromTo([cardK, cardT, cardS], { yPercent: 40 }, { yPercent: 0, autoAlpha: 1, duration: 0.45, ease: 'expo.out', stagger: 0.04 });
+  }
+  // hover shows the exact branch name
+  pins.forEach((p, i) => {
+    const show = () => { if (i !== active) putTag(tagHover, BRANCHES[i].map, BRANCHES[i].full); };
+    const hide = () => tagHover.classList.remove('is-on');
+    p.addEventListener('pointerenter', show); p.addEventListener('pointerleave', hide); p.addEventListener('focus', show); p.addEventListener('blur', hide);
+    p.addEventListener('click', () => { hide(); select(i); });
+    p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(i); } });
   });
-  addEventListener('resize', () => place(active < 0 ? 0 : active));
+  chips.addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) select(+c.dataset.i); });
+
+  // search -> nearest branch
+  const form = document.querySelector('.phone__search'), input = document.querySelector('.phone__input'), results = document.querySelector('.phone__results');
+  const showResults = html => { results.innerHTML = html; form.classList.toggle('has-results', !!html); };
+  function nearestTo(geo, label) {
+    const ranked = BRANCHES.map((b, i) => ({ i, km: kmBetween(geo, b.geo) })).sort((a, b) => a.km - b.km);
+    me = toMap(geo);
+    const inMap = me[0] > 6 && me[0] < 300 && me[1] > 110 && me[1] < 620;
+    meG.innerHTML = inMap ? `<g transform="translate(${me[0]} ${me[1]})"><circle r="16" fill="#281A39" opacity=".18" class="me__pulse"/><circle r="7" fill="#281A39" stroke="#fff" stroke-width="3"/></g>` : '';
+    if (inMap) putTag(tagMe, me, 'You are here'); else tagMe.classList.remove('is-on');
+    const best = ranked[0];
+    select(best.i, { label: 'YOUR NEAREST NOORA', note: `About ${best.km < 10 ? best.km.toFixed(1) : Math.round(best.km)} km from ${label}` });
+    showResults(ranked.slice(0, 3).map((r, k) => `<button type="button" role="option" class="phone__result" data-i="${r.i}"><span>${k === 0 ? 'Closest · ' : ''}${BRANCHES[r.i].full}</span><em>${r.km < 10 ? r.km.toFixed(1) : Math.round(r.km)} km</em></button>`).join(''));
+  }
+  results.addEventListener('click', e => { const b = e.target.closest('.phone__result'); if (!b) return; select(+b.dataset.i); showResults(''); });
+  let timer;
+  async function run(q) {
+    if (q.trim().length < 3) { showResults(''); return; }
+    showResults('<span class="phone__hint">Finding the closest Noora…</span>');
+    const hit = await geocode(q.trim());
+    if (input.value.trim() !== q.trim()) return;
+    if (hit) nearestTo(hit.geo, hit.label); else showResults('<span class="phone__hint">We couldn’t find that place in Qatar. Try an area like “West Bay” or “Al Sadd”.</span>');
+  }
+  input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => run(input.value), 650); });
+  form.addEventListener('submit', e => { e.preventDefault(); clearTimeout(timer); run(input.value); });
+  input.addEventListener('keydown', e => { if (e.key === 'Escape') showResults(''); });
+  const locate = () => {
+    if (!navigator.geolocation) { showResults('<span class="phone__hint">Type your area to find the closest branch.</span>'); input.focus(); return; }
+    showResults('<span class="phone__hint">Finding you…</span>');
+    navigator.geolocation.getCurrentPosition(p => { input.value = 'My location'; nearestTo([p.coords.latitude, p.coords.longitude], 'you'); },
+      () => { showResults('<span class="phone__hint">Location is off — type your area instead.</span>'); input.focus(); }, { timeout: 8000 });
+  };
+  document.querySelector('.phone__locate').addEventListener('click', locate);
+  document.querySelectorAll('[data-locate]').forEach(a => a.addEventListener('click', e => {
+    if (getComputedStyle(document.querySelector('.phone')).display === 'none') return;
+    e.preventDefault(); locate();
+  }));
+  document.addEventListener('click', e => { if (!form.contains(e.target)) showResults(''); });
+
+  select(1, { label: 'NEXT STOP', note: '1 of 8 branches across Qatar' });
 
   // entrance
   const tl = gsap.timeline({ scrollTrigger: { trigger: '.loc', start: 'top 70%' } });
   tl.from('.loc__content > *', { y: 40, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: 0.08 })
-    .from('.chip', { scale: 0.6, autoAlpha: 0, duration: 0.6, ease: 'back.out(2)', stagger: 0.04 }, '-=0.7')
-    .from('.phone', { yPercent: 30, rotate: 8, autoAlpha: 0, duration: 1.3, ease: 'expo.out' }, 0.1)
+    .from('.chip', { y: 16, autoAlpha: 0, duration: 0.6, ease: 'back.out(2)', stagger: 0.04 }, '-=0.7')
+    .from('.phone', { yPercent: 12, autoAlpha: 0, duration: 1.3, ease: 'expo.out' }, 0.1)
     .from('.mpin__body', { y: -30, autoAlpha: 0, duration: 0.7, ease: 'bounce.out', stagger: 0.06 }, 0.6);
-  if (!REDUCED) document.querySelectorAll('.loc__box').forEach((b, i) => gsap.to(b, { y: '+=' + (14 + i * 4), rotate: `+=${i % 2 ? 10 : -10}`, duration: 2.4 + i * 0.4, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
-  gsap.to('.loc__box', { yPercent: -60, ease: 'none', scrollTrigger: { trigger: '.loc', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.loc__scene', { scale: 1.1 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.loc', start: 'top bottom', end: 'bottom top', scrub: true } });
 }
 
 /* ================= BOOT ================= */
