@@ -154,7 +154,7 @@ function returnToMatcha() {
   const el = document.getElementById('menu'); if (!el) return;
   const jump = () => { lenis ? lenis.scrollTo(el, { immediate: true, force: true }) : el.scrollIntoView(); ScrollTrigger.refresh(); };
   jump(); requestAnimationFrame(jump); setTimeout(jump, 120);
-  gsap.set(document.querySelector('.matcha__product'), { clearProps: 'translate,opacity,visibility' });
+  gsap.set(document.querySelector('.matcha__product'), { translate: '0px 0px', autoAlpha: 1 });
 }
 addEventListener('pageshow', e => { if (e.persisted) returnToMatcha(); });
 function matcha() {
@@ -165,30 +165,33 @@ function matcha() {
   const desc = document.querySelector('.matcha__desc'), cta = document.querySelector('.matcha__order span');
   const rows = document.querySelectorAll('.matcha__row span');
   let cur = START, busy = false, timer;
-  function go(i, swipe = 0) {
+  // second image used for the incoming product, so both glide together (same motion as the branches carousel)
+  const ghost = prod.cloneNode(); ghost.classList.add('matcha__ghost'); ghost.alt = ''; ghost.setAttribute('aria-hidden', 'true');
+  prod.after(ghost); gsap.set(ghost, { autoAlpha: 0 });
+  const stageEl = prod.closest('.matcha__stage');
+  const dist = () => Math.max(stageEl.offsetWidth * 0.78, 220);
+  let dragX = 0;
+  const setText = p => { title.textContent = p.name; desc.textContent = p.desc; cta.textContent = p.cta; rows.forEach(r => (r.textContent = p.name)); };
+  function go(i, dir = 0) {
     if (i === cur || busy) return; busy = true;
-    const p = PRODUCTS[i], dirn = swipe || (i > cur ? 1 : -1); cur = i;
+    const p = PRODUCTS[i], d = dir || (i > cur ? 1 : -1); cur = i;
     thumbs.querySelectorAll('.thumb').forEach((t, k) => { t.classList.toggle('is-active', k === i); t.setAttribute('aria-selected', k === i); });
-    dots.querySelectorAll('i').forEach((d, k) => d.classList.toggle('is-on', k === i));
-    if (swipe) { // plain slide, continuing from the finger
-      const w = prod.closest('.matcha__stage').offsetWidth || innerWidth;
-      const swap = () => { prod.src = p.img; prod.alt = `Noora ${p.name.toLowerCase()}`; title.textContent = p.name; desc.textContent = p.desc; cta.textContent = p.cta; rows.forEach(r => (r.textContent = p.name)); };
-      gsap.timeline({ onComplete: () => { busy = false; gsap.set(prod, { clearProps: 'translate' }); } })
-        .to(prod, { translate: `${-dirn * w}px 0px`, duration: 0.28, ease: 'power1.in' })
-        .to([title, desc], { autoAlpha: 0, duration: 0.2, ease: 'none' }, 0)
-        .to('.matcha__glow', { backgroundColor: p.glow, duration: 0.6 }, 0)
-        .add(swap)
-        .fromTo(prod, { translate: `${dirn * w}px 0px` }, { translate: '0px 0px', duration: 0.45, ease: 'power2.out' })
-        .to([title, desc], { autoAlpha: 1, duration: 0.3, ease: 'none' }, '<0.1');
-      return;
-    }
-    const tl = gsap.timeline({ onComplete: () => (busy = false) });
-    tl.to(prod, { xPercent: -40 * dirn, rotate: -14 * dirn, scale: 0.75, autoAlpha: 0, filter: 'blur(10px)', duration: 0.5, ease: 'power3.in' })
-      .to([title, desc], { yPercent: -110, autoAlpha: 0, duration: 0.4, ease: 'power3.in', stagger: 0.04 }, 0)
+    dots.querySelectorAll('i').forEach((el, k) => el.classList.toggle('is-on', k === i));
+    const finish = () => {
+      prod.src = p.img; prod.alt = `Noora ${p.name.toLowerCase()}`;
+      const done = () => { gsap.set(prod, { translate: '0px 0px', autoAlpha: 1 }); gsap.set(ghost, { autoAlpha: 0, translate: '0px 0px' }); dragX = 0; busy = false; };
+      (prod.decode ? prod.decode() : Promise.resolve()).then(done, done);
+    };
+    if (REDUCED) { setText(p); gsap.set('.matcha__glow', { backgroundColor: p.glow }); finish(); return; }
+    const w = dist(), from = dragX;
+    if (!ghost.src.endsWith(p.img)) ghost.src = p.img;
+    gsap.timeline({ onComplete: finish })
+      .fromTo(prod, { translate: `${from}px 0px` }, { translate: `${-d * w}px 0px`, autoAlpha: 0, duration: 0.9, ease: 'expo.out', overwrite: true }, 0)
+      .fromTo(ghost, { translate: `${d * w + from}px 0px`, autoAlpha: Math.min(1, Math.abs(from) / w) }, { translate: '0px 0px', autoAlpha: 1, duration: 0.9, ease: 'expo.out', overwrite: true }, 0)
       .to('.matcha__glow', { backgroundColor: p.glow, duration: 0.8 }, 0)
-      .add(() => { prod.src = p.img; prod.alt = `Noora ${p.name.toLowerCase()}`; title.textContent = p.name; desc.textContent = p.desc; cta.textContent = p.cta; rows.forEach(r => (r.textContent = p.name)); })
-      .fromTo(prod, { xPercent: 40 * dirn, rotate: 14 * dirn, scale: 0.75, filter: 'blur(10px)' }, { xPercent: 0, rotate: 0, scale: 1, autoAlpha: 1, filter: 'blur(0px)', duration: 0.9, ease: 'expo.out' })
-      .fromTo([title, desc], { yPercent: 110, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.8, ease: 'expo.out', stagger: 0.06 }, '<');
+      .to([title, desc], { autoAlpha: 0, duration: 0.18, ease: 'none' }, 0)
+      .add(() => setText(p), 0.18)
+      .to([title, desc], { autoAlpha: 1, duration: 0.5, ease: 'power2.out' }, 0.2);
   }
   thumbs.addEventListener('click', e => { const b = e.target.closest('.thumb'); if (!b) return; go([...thumbs.children].indexOf(b)); restart(); });
   thumbs.addEventListener('keydown', e => {
@@ -206,7 +209,7 @@ function matcha() {
       if (d > 0 && cur === PRODUCTS.length - 1) { // past the last product → open the full menu
         clearInterval(timer);
         try { sessionStorage.setItem('noora:return', 'menu'); } catch {}
-        if (!REDUCED) gsap.to(prod, { translate: `${-innerWidth}px 0px`, duration: 0.3, ease: 'power1.in' });
+        if (!REDUCED) gsap.to(prod, { translate: `${-dist()}px 0px`, autoAlpha: 0, duration: 0.9, ease: 'expo.out', overwrite: true });
         const a = document.createElement('a'); a.href = '/menu'; document.body.appendChild(a); a.click(); a.remove();
         return;
       }
@@ -223,13 +226,26 @@ function matcha() {
       if (horiz == null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) horiz = Math.abs(dx) > Math.abs(dy);
       if (!horiz) return;
       clearInterval(timer);
-      if (!busy && !REDUCED) prod.style.translate = `${dx}px 0`;
+      if (busy || REDUCED) return;
+      const w = dist(), side = dx < 0 ? 1 : -1, n = cur + side;
+      const atEnd = n >= PRODUCTS.length; // past the last → the menu opens instead
+      const nb = PRODUCTS[(n + PRODUCTS.length) % PRODUCTS.length];
+      dragX = dx;
+      gsap.set(prod, { translate: `${dx}px 0px`, autoAlpha: 1 - Math.min(1, Math.abs(dx) / w) * 0.85 });
+      if (atEnd) { gsap.set(ghost, { autoAlpha: 0 }); return; }
+      if (!ghost.src.endsWith(nb.img)) ghost.src = nb.img;
+      gsap.set(ghost, { translate: `${side * w + dx}px 0px`, autoAlpha: Math.min(1, Math.abs(dx) / w) });
     });
     const end = () => {
       if (x0 == null) return;
       const swiped = horiz && Math.abs(dx) > 45;
       x0 = null;
-      if (!swiped && !REDUCED) gsap.to(prod, { translate: '0px 0px', duration: 0.4, ease: 'power3.out', clearProps: 'translate' });
+      if (!swiped && horiz && !busy && !REDUCED) {
+        const w = dist(), side = dragX < 0 ? 1 : -1;
+        gsap.to(prod, { translate: '0px 0px', autoAlpha: 1, duration: 0.9, ease: 'expo.out', overwrite: true });
+        gsap.to(ghost, { translate: `${side * w}px 0px`, autoAlpha: 0, duration: 0.9, ease: 'expo.out', overwrite: true });
+        dragX = 0;
+      }
       if (swiped) step(dx < 0 ? 1 : -1); else if (horiz) restart();
     };
     zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);

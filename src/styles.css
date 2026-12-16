@@ -786,3 +786,6 @@ body { transition: opacity .35s ease; }
 html.is-leaving body { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { body { animation: none; } html.is-leaving body { transition: none; } }
 html.loc-open .mn2-bag.is-on { translate: -50% 140%; }
+
+.matcha__stage > .matcha__product { grid-area: 1 / 1; }
+.matcha__ghost { pointer-events: none; }
