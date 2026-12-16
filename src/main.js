@@ -204,8 +204,8 @@ function bar() {
   mm.add('(min-width: 901px)', () => {
     const dist = () => track.scrollWidth - innerWidth + 80;
     const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.brew', pin: '.brew__pin', start: 'top top', end: () => '+=' + dist(), scrub: 0.8, invalidateOnRefresh: true } });
-    track.querySelectorAll('.drink').forEach(card => {
-      gsap.fromTo(card.querySelector('img'), { rotate: -10, y: 40 }, { rotate: 6, y: -30, ease: 'none', scrollTrigger: { trigger: card, containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } });
+    track.querySelectorAll('.drink__media img').forEach(img => {
+      gsap.fromTo(img, { xPercent: -3, scale: 1.07 }, { xPercent: 3, scale: 1.07, ease: 'none', scrollTrigger: { trigger: img.closest('.drink'), containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } });
     });
   });
   if (FINE && !REDUCED) document.querySelectorAll('[data-tilt]').forEach(c => {
