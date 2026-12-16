@@ -141,11 +141,11 @@ function taste() {
 
 /* ================= MATCHA / PRODUCT SWITCHER ================= */
 const PRODUCTS = [
-  { name: 'ESPRESSO', img: '/img/cup-espresso.webp', kicker: 'Hot · Classic', desc: 'Our specialty roast pulled short and intense, crowned with a velvety golden crema.', cta: 'Order Now', glow: '#C98B4E' },
+  { name: 'ESPRESSO', img: '/img/cup-espresso.webp', kicker: 'Hot · Classic', desc: 'Our specialty roast pulled short and intense, crowned with a velvety golden crema.', cta: 'QAR 15 | Order Now', glow: '#C98B4E' },
   { name: 'MATCHA BOX', img: '/img/matcha-box.webp', kicker: 'Signature · To share', desc: 'A chilled assortment of Noora Café’s bottled matcha drinks, packed on ice and ready to share.', cta: 'QAR 300 | Order Now', glow: '#ffffff' },
-  { name: 'AMERICANO', img: '/img/cup-americano.webp', kicker: 'Hot · Bold', desc: 'A clean, bold espresso lengthened with hot water for slow, mindful sipping.', cta: 'Order Now', glow: '#8C5A3C' },
-  { name: 'LATTE', img: '/img/cup-latte.webp', kicker: 'Hot · Creamy', desc: 'Silky steamed milk folded into espresso and finished with hand-poured latte art.', cta: 'Order Now', glow: '#E7C9A0' },
-  { name: 'SPANISH LATTE', img: '/img/cup-spanish.webp', kicker: 'Hot · House favourite', desc: 'Sweet, creamy and comforting — espresso with condensed milk, the Noora way.', cta: 'Order Now', glow: '#F1D7B5' },
+  { name: 'AMERICANO', img: '/img/cup-americano.webp', kicker: 'Hot · Bold', desc: 'A clean, bold espresso lengthened with hot water for slow, mindful sipping.', cta: 'QAR 16 | Order Now', glow: '#8C5A3C' },
+  { name: 'LATTE', img: '/img/cup-latte.webp', kicker: 'Hot · Creamy', desc: 'Silky steamed milk folded into espresso and finished with hand-poured latte art.', cta: 'QAR 18 | Order Now', glow: '#E7C9A0' },
+  { name: 'SPANISH LATTE', img: '/img/cup-spanish.webp', kicker: 'Hot · House favourite', desc: 'Sweet, creamy and comforting — espresso with condensed milk, the Noora way.', cta: 'QAR 20 | Order Now', glow: '#F1D7B5' },
 ];
 const START = PRODUCTS.findIndex(p => p.name === 'MATCHA BOX');
 function returnToMatcha() {
