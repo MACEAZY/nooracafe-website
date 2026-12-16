@@ -342,19 +342,47 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .page-hero .container { position: relative; z-index: 2; }
 .page-hero h1 { max-width: 7.6em; margin: 16px 0 18px; font-family: var(--f-head); font-weight: 800; font-size: clamp(44px, 7vw, 104px); line-height: .98; letter-spacing: -0.03em; }
 .page-hero p { margin: 0; max-width: 34em; color: rgba(255, 255, 255, .72); font-size: 18px; line-height: 1.6; }
-.page-hero__truck { position: absolute; right: -3%; bottom: -14px; width: min(38vw, 560px); }
 .blist { padding: clamp(60px, 8vw, 120px) 0; }
-.blist__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-.bcard { position: relative; padding: 28px; border-radius: 24px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 2, 44, .08); display: grid; gap: 14px; transition: translate .6s var(--ease), box-shadow .5s, background .5s, color .5s; overflow: hidden; scroll-margin-top: 140px; }
-.bcard:hover, .bcard.is-target { translate: 0 -6px; background: var(--navy); color: #fff; box-shadow: 0 30px 60px -30px rgba(0, 2, 44, .6); }
-.bcard__n { font-family: var(--f-head); font-size: 14px; font-weight: 700; opacity: .45; }
-.bcard h3 { margin: 0; font-family: var(--f-head); font-size: 28px; line-height: 1.1; }
-.bcard p { margin: 0; opacity: .7; }
-.bcard__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-.bcard__actions a { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; box-shadow: inset 0 0 0 1.5px currentColor; transition: background .3s, color .3s; }
-.bcard__actions a:first-child { background: var(--accent); color: #fff; box-shadow: none; }
-.bcard:hover .bcard__actions a:first-child, .bcard.is-target .bcard__actions a:first-child { background: #fff; color: var(--accent); }
-.bcard__pin { position: absolute; right: 24px; top: 24px; color: currentColor; opacity: .6; }
+.cflow { position: relative; padding: clamp(36px, 5vw, 64px) clamp(16px, 3vw, 40px) clamp(32px, 4vw, 48px); border-radius: clamp(28px, 4vw, 48px); background: linear-gradient(180deg, #eceaf4 0%, #f4f3f9 100%); overflow: hidden; }
+.cflow__head { position: relative; z-index: 20; text-align: center; max-width: 620px; margin: 0 auto; }
+.cflow__pill { display: inline-flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 999px; background: #fff; color: var(--accent); font: 600 13px/1 var(--f-body, 'Montserrat'), sans-serif; box-shadow: 0 6px 18px -8px rgba(40, 26, 57, .35); }
+.cflow__head h2 { margin: 16px 0 10px; font-family: var(--f-head); font-weight: 800; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.02; letter-spacing: -0.025em; color: var(--navy); text-wrap: balance; }
+.cflow__head p { margin: 0; color: var(--muted); font-size: clamp(14px, 1.2vw, 17px); line-height: 1.55; }
+.cflow__stage { position: relative; height: clamp(440px, 46vw, 600px); margin-top: clamp(28px, 3.5vw, 48px); touch-action: pan-y; user-select: none; outline: none; }
+.cflow__stage:focus-visible { box-shadow: 0 0 0 3px var(--accent); border-radius: 24px; }
+.cflow__track { position: absolute; inset: 0; }
+.ccard { position: absolute; left: 50%; top: 0; width: clamp(260px, 26vw, 380px); height: 100%; margin-left: calc(clamp(260px, 26vw, 380px) / -2); border-radius: 28px; overflow: hidden; background: var(--navy); cursor: pointer; box-shadow: 0 40px 70px -40px rgba(0, 2, 44, .7); will-change: transform, filter; }
+.ccard.is-active { cursor: default; }
+.ccard__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.ccard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 2, 44, .35) 0%, transparent 24%, transparent 50%, rgba(0, 2, 44, .82) 100%); pointer-events: none; }
+.ccard__loc { position: absolute; z-index: 2; left: 50%; top: 18px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px 0 10px; border-radius: 999px; background: rgba(255, 255, 255, .2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; font: 600 13px/1 'Montserrat', sans-serif; white-space: nowrap; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
+.ccard__loc svg { width: 16px; height: 16px; }
+.ccard__info { position: absolute; z-index: 2; left: 14px; right: 14px; bottom: 14px; padding: 18px; border-radius: 20px; background: rgba(255, 255, 255, .14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); color: #fff; }
+.ccard__area { display: block; font: 500 12px/1.3 'Montserrat', sans-serif; opacity: .78; }
+.ccard h3 { margin: 6px 0 14px; font-family: var(--f-head); font-size: clamp(20px, 1.8vw, 26px); line-height: 1.1; }
+.ccard__row { display: flex; gap: 8px; }
+.ccard__dir { flex: 1; display: inline-flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 6px 0 18px; border-radius: 999px; background: #fff; color: var(--accent); font: 600 14px/1 'Montserrat', sans-serif; }
+.ccard__dir i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; }
+.ccard__dir i svg { width: 18px; height: 18px; rotate: -90deg; }
+.ccard__call { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; }
+.ccard__call svg { width: 18px; height: 18px; }
+.ccard__dir, .ccard__call { transition: scale .3s var(--ease), background .3s; }
+.ccard__dir:hover, .ccard__call:hover { scale: 1.04; }
+.cflow__chip { position: absolute; z-index: 25; display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 16px 0 6px; border-radius: 999px; background: #fff; color: var(--navy); font: 600 14px/1 'Montserrat', sans-serif; white-space: nowrap; box-shadow: 0 14px 30px -14px rgba(40, 26, 57, .45); }
+.cflow__chip-imgs { display: flex; }
+.cflow__chip-imgs img { width: 34px; height: 34px; border-radius: 50%; object-fit: contain; background: #f1eff6; box-shadow: 0 0 0 2px #fff; }
+.cflow__chip-imgs img + img { margin-left: -10px; }
+.cflow__dash { position: absolute; width: 120px; height: 70px; color: rgba(40, 26, 57, .45); pointer-events: none; }
+.cflow__chip--l { left: clamp(16px, 6vw, 110px); top: 46%; }
+.cflow__chip--l .cflow__dash { left: 60%; top: 100%; }
+.cflow__chip--r { right: clamp(16px, 6vw, 110px); top: 30%; }
+.cflow__chip--r .cflow__dash { right: 60%; top: 100%; }
+.cflow__nav { position: relative; z-index: 20; display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 26px; }
+.cflow__btn { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #fff; color: var(--navy); cursor: pointer; box-shadow: 0 10px 24px -12px rgba(0, 2, 44, .45); transition: background .3s, color .3s, scale .3s var(--ease); }
+.cflow__btn:hover { background: var(--accent); color: #fff; scale: 1.06; }
+.cflow__count { min-width: 64px; text-align: center; font: 600 14px/1 'Montserrat', sans-serif; color: var(--navy); letter-spacing: .04em; }
+@media (max-width: 900px) { .cflow__chip { display: none; } }
+@media (max-width: 700px) { .ccard { width: 72vw; margin-left: -36vw; } .cflow__stage { height: min(108vw, 520px); } }
 .nearest { margin-top: 40px; padding: 28px; border-radius: 24px; background: var(--cream); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; scroll-margin-top: 140px; }
 .nearest h2 { margin: 0; font-family: var(--f-head); font-size: clamp(24px, 2.6vw, 36px); color: var(--navy); }
 .nearest p { margin: 6px 0 0; color: var(--muted); }
@@ -415,7 +443,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .footer__visual { inset: auto 0 0; height: 70vw; }
   .header__top { padding: 0 var(--pad); }
   .loc__box.b5 { display: none; }
-  .page-hero__truck { position: relative; right: auto; width: 90%; margin: 40px 0 -40px auto; }
 }
 @media (max-width: 520px) {
   .hero__ctas .btn { flex: 1; justify-content: center; }

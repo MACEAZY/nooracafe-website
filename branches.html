@@ -18,11 +18,34 @@
         <h1 class="split-lines">Eight branches.<br> One great taste.</h1>
         <p class="reveal-up">From West Bay to Al Wakra, there’s always a Noora around the corner. Pick a branch to get directions, or let us find the nearest one to you.</p>
       </div>
-      <img class="page-hero__truck" src="/img/truck.webp" alt="Noora Cafe delivery truck" />
     </section>
     <section class="blist" data-header="light">
       <div class="container">
-        <div class="blist__grid"></div>
+        <div class="cflow" aria-roledescription="carousel" aria-label="Noora Cafe branches">
+          <div class="cflow__head">
+            <span class="cflow__pill">All 8 branches</span>
+            <h2>Find your Noora across Qatar</h2>
+            <p>Slide through every branch, then tap to get directions or call ahead.</p>
+          </div>
+          <div class="cflow__chip cflow__chip--l" aria-hidden="true">
+            <span class="cflow__chip-imgs"><img src="/img/cup-latte.webp" alt="" /><img src="/img/cup-spanish.webp" alt="" /></span>
+            Fresh every visit ☕
+            <svg class="cflow__dash" viewBox="0 0 120 70" fill="none"><path d="M2 2 C 60 2, 70 66, 118 68" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5"/></svg>
+          </div>
+          <div class="cflow__chip cflow__chip--r" aria-hidden="true">
+            <span class="cflow__chip-imgs"><img src="/img/cup-espresso.webp" alt="" /><img src="/img/cup-americano.webp" alt="" /></span>
+            Always good taste ✨
+            <svg class="cflow__dash" viewBox="0 0 120 70" fill="none"><path d="M118 2 C 60 2, 50 66, 2 68" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5"/></svg>
+          </div>
+          <div class="cflow__stage" tabindex="0">
+            <div class="cflow__track"></div>
+          </div>
+          <div class="cflow__nav">
+            <button class="cflow__btn cflow__prev" aria-label="Previous branch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <span class="cflow__count" aria-live="polite">01 / 08</span>
+            <button class="cflow__btn cflow__next" aria-label="Next branch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
         <div class="nearest reveal-up" id="nearest">
           <div><h2>Not sure which is closest?</h2><p class="nearest__msg">Share your location and we’ll point you to the nearest Noora.</p></div>
           <button class="btn btn--navy btn--arrow magnetic nearest__btn" data-cursor="Find"><span>Find the nearest one</span><i class="btn__arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M3 11l18-8-8 18-2-8-8-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i></button>
