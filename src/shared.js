@@ -40,7 +40,7 @@ export { ICON };
 
 export function mountChrome(active = 'home') {
   const nav = [
-    ['Home', '/', 'home', ''], ['Our Menu', '/#menu', 'menu', ICON.menu], ['Branches', '/branches', 'branches', ICON.store], ['Catering', '/#catering', 'catering', ICON.van],
+    ['Home', '/', 'home', ''], ['Our Menu', '/menu', 'menu', ICON.menu], ['Branches', '/branches', 'branches', ICON.store], ['Catering', '/catering', 'catering', ICON.van],
   ];
   document.getElementById('site-header').outerHTML = `
   <header class="header" data-theme="dark">

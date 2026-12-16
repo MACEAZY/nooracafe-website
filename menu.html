@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu — Noora Cafe Qatar</title>
+  <meta name="description" content="Specialty coffee, matcha and fresh bakes at Noora Cafe — browse the menu, build your order and send it to us on WhatsApp." />
+  <meta name="theme-color" content="#00022C" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="/img/menu-hero-art.webp" />
+</head>
+<body class="mn2-page">
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div id="site-header"></div>
+  <main>
+    <!-- HERO -->
+    <section class="mn2-hero" data-header="dark">
+      <div class="mn2-hero__box">
+        <img class="mn2-hero__art" src="/img/menu-hero-art.webp" alt="" aria-hidden="true" />
+        <h1 class="mn2-hero__title">Specialty coffee, matcha and fresh bakes made to order at every Noora across Qatar.</h1>
+      </div>
+    </section>
+
+    <!-- MENU + ORDER -->
+    <section class="mn2-menu" data-header="light">
+      <div class="mn2-row">
+        <div class="mn2-cardwrap">
+          <div class="mn2-card">
+            <div class="mn2-card__head">
+              <div class="mn2-titlerow">
+                <h2 class="mn2-title" aria-live="polite">Hot Drinks</h2>
+                <div class="mn2-loc">
+                  <button class="mn2-loc__btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="mn2-loc__label">All Locations</span>
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M8 10l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <ul class="mn2-loc__menu" role="listbox" aria-label="Choose a branch" hidden></ul>
+                </div>
+              </div>
+              <div class="mn2-toolbar">
+                <label class="mn2-search">
+                  <span class="mn2-search__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="11" cy="11" r="7" stroke="#111" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></span>
+                  <input type="search" class="mn2-search__input" placeholder="Search the menu" aria-label="Search the menu" autocomplete="off" />
+                </label>
+                <div class="mn2-cats" role="tablist" aria-label="Menu categories" data-lenis-prevent></div>
+              </div>
+            </div>
+            <div class="mn2-grid" data-lenis-prevent></div>
+          </div>
+        </div>
+
+        <aside class="mn2-panel" aria-label="Your order">
+          <div class="mn2-receipt">
+            <div class="mn2-receipt__head">
+              <span class="logo mn2-receipt__logo" aria-label="Noora"><span class="logo__word">NOORA</span><span class="logo__mark"><i class="bar"></i><i class="dot"></i></span></span>
+              <span class="mn2-receipt__date"></span>
+            </div>
+            <i class="mn2-rule"></i>
+            <h3 class="mn2-receipt__order">ORDER</h3>
+            <ul class="mn2-lines"></ul>
+            <i class="mn2-rule mn2-rule--soft"></i>
+            <div class="mn2-receipt__total"><span>Total</span><span class="mn2-sum">0.00</span></div>
+          </div>
+
+          <div class="mn2-invoice">
+            <div class="mn2-inv__top">
+              <div class="mn2-inv__titlerow">
+                <h3>Invoice</h3>
+                <button class="mn2-inv__clear" type="button" aria-label="Clear order"><svg viewBox="0 0 24 24" width="14" height="14" fill="none"><path d="M7 7l10 10M17 7L7 17" stroke="#111" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+              </div>
+              <div class="mn2-inv__custrow">
+                <strong>Guest</strong>
+                <span class="mn2-status is-empty"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Empty</span></span>
+              </div>
+            </div>
+            <div class="mn2-inv__date"><span class="mn2-inv__day"></span><span class="mn2-inv__no"></span></div>
+            <div class="mn2-inv__body">
+              <div class="mn2-inv__items">
+                <span class="mn2-inv__count">0 items</span>
+                <div class="mn2-thumbs"></div>
+              </div>
+              <i class="mn2-dash"></i>
+              <div class="mn2-inv__totalrow">
+                <div class="mn2-amount"><span>QAR</span><b class="mn2-sum">0.00</b></div>
+                <div class="mn2-inv__cta">
+                  <button class="mn2-proceed" type="button" disabled>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.3 13.3 0 0 1-5.1-4.5c-.4-.5-1-1.5-1-2.8s.7-2 1-2.3a1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
+                    <span>Proceed to Order</span>
+                  </button>
+                  <p class="mn2-support" aria-live="polite">Customer support is waiting....</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PLANNING AN EVENT -->
+    <section class="mn2-plan" data-header="light">
+      <div class="mn2-plan__card">
+        <div class="mn2-plan__copy">
+          <h2>Planning an event?</h2>
+          <p>From weddings to office mornings, we bring the Noora bar to you.</p>
+        </div>
+        <a class="mn2-plan__btn" href="/catering">
+          <span>Learn More</span>
+          <i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M3 11l18-8-8 18-2-8-8-2z" stroke="#00022C" stroke-width="1.5" stroke-linejoin="round"/></svg></i>
+        </a>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <button class="mn2-bag" type="button" aria-label="View your order"><span class="mn2-bag__count">0 items</span><b>QAR <span class="mn2-sum">0.00</span></b></button>
+  <script type="module" src="/src/menu.js"></script>
+</body>
+</html>
