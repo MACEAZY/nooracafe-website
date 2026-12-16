@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noora Cafe — Fresh Pastries &amp; Specialty Coffee in Qatar</title>
+  <meta name="description" content="Noora Cafe — freshly baked pastries and gourmet coffee, poured with care across eight branches in Qatar." />
+  <meta name="theme-color" content="#00022C" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="/img/hero.webp" />
+</head>
+<body class="is-loading">
+  <!-- Preloader -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__logo">
+        <span class="loader__word"><span>N</span><span>O</span><span>O</span><span>R</span><span>A</span></span>
+        <span class="logo__mark loader__mark"><i class="bar"></i><i class="dot"></i></span>
+      </div>
+      <div class="loader__meta"><span>Brewing</span><span class="loader__count">0</span></div>
+    </div>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><div class="cursor__ring"><span class="cursor__label"></span></div><div class="cursor__dot"></div></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <div id="site-header"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero__media">
+        <img class="hero__img" src="/img/hero.webp" alt="A steaming cup of Noora specialty coffee on a saucer surrounded by roasted beans" fetchpriority="high" />
+        <canvas class="hero__steam" aria-hidden="true"></canvas>
+        <div class="hero__shade"></div>
+      </div>
+      <div class="hero__content container">
+        <p class="eyebrow eyebrow--light reveal-up"><i></i> Freshly baked · Specialty coffee</p>
+        <h1 class="hero__title split-lines">Delight Your Senses With Fresh Pastries &amp; Specialty Coffee.</h1>
+        <p class="hero__sub reveal-up">A chilled assortment of Noora Café’s bottled matcha drinks, packed on ice and ready to share.</p>
+        <div class="hero__ctas reveal-up">
+          <a href="#menu" class="btn btn--light magnetic" data-cursor="Order"><span>Order Now</span></a>
+          <a href="#menu" class="btn btn--navy magnetic" data-cursor="Menu"><span>View Menu</span></a>
+        </div>
+      </div>
+      <a href="#taste" class="hero__scroll" aria-label="Scroll to explore">
+        <span class="hero__scroll-line"><i></i></span><span>Scroll</span>
+      </a>
+    </section>
+
+    <!-- BRANCH TICKER -->
+    <div class="ticker" aria-label="Our branches">
+      <div class="ticker__track"></div>
+    </div>
+
+    <!-- GREAT TASTE -->
+    <section class="taste" id="taste">
+      <div class="taste__bgword" aria-hidden="true">TASTE</div>
+      <div class="container taste__grid">
+        <div class="taste__art">
+          <div class="taste__halo"></div>
+          <div class="taste__cup" role="img" aria-label="Hand-lettered artwork: Noora Cafe is always good"><img src="/img/always-good-1.webp" alt="" loading="lazy" /><img src="/img/always-good-2.webp" alt="" loading="lazy" /></div>
+        </div>
+        <div class="taste__copy">
+          <p class="eyebrow reveal-up"><i></i> Our promise</p>
+          <h2 class="taste__title split-chars">GREAT TASTE</h2>
+          <p class="taste__lead scrub-words">Noora Cafe is dedicated to bringing you the finest selection of freshly baked pastries and gourmet coffee.</p>
+          <p class="taste__body reveal-up">Our passion for quality and taste is evident in every bite and sip. Indulge in our delectable treats and energizing brews, carefully crafted to elevate your dining experience.</p>
+          <div class="taste__pills reveal-up">
+            <span class="pill">Baked fresh</span><span class="pill">Specialty roast</span><span class="pill">8 branches</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATCHA BOX / PRODUCT SWITCHER -->
+    <section class="matcha" id="menu">
+      <div class="matcha__marquee" aria-hidden="true">
+        <div class="matcha__row"><span>MATCHA BOX</span><span>MATCHA BOX</span><span>MATCHA BOX</span><span>MATCHA BOX</span></div>
+      </div>
+      <div class="container matcha__grid">
+        <div class="matcha__info">
+          <p class="eyebrow eyebrow--light reveal-up"><i></i> <span class="matcha__kicker">Signature · To share</span></p>
+          <h2 class="matcha__title"><span class="matcha__title-inner">MATCHA BOX</span></h2>
+          <p class="matcha__desc">A chilled assortment of Noora Café’s bottled matcha drinks, packed on ice and ready to share.</p>
+          <div class="matcha__ctas">
+            <a href="#" class="btn btn--light magnetic matcha__order" data-cursor="Order"><span>QAR 300 | Order Now</span></a>
+            <a href="#" class="btn btn--ghost magnetic" data-cursor="Menu"><span>View Menu</span></a>
+          </div>
+        </div>
+        <div class="matcha__stage">
+          <div class="matcha__glow"></div>
+          <div class="matcha__ice" aria-hidden="true"></div>
+          <img class="matcha__product" src="/img/matcha-box.webp" alt="Noora Matcha Box filled with bottled matcha drinks on ice" />
+          <div class="matcha__shadow"></div>
+        </div>
+        <div class="matcha__side">
+          <h3 class="matcha__side-title reveal-up">Delight Your Senses with Fresh Pastries &amp; Specialty Coffee.</h3>
+          <p class="matcha__side-sub reveal-up">Freshly Baked Pastries and Gourmet Coffee.</p>
+          <div class="matcha__dots" aria-hidden="true"></div>
+          <div class="matcha__thumbs" role="tablist" aria-label="Choose a product"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FROM OUR BAR (horizontal scroll) -->
+    <section class="brew" id="bar">
+      <div class="brew__pin">
+        <div class="container brew__head">
+          <p class="eyebrow reveal-up"><i></i> From our bar</p>
+          <h2 class="brew__title split-lines">Poured with care, every single cup.</h2>
+        </div>
+        <div class="brew__track">
+          <article class="drink" data-tilt>
+            <span class="drink__num">01</span>
+            <img src="/img/cup-espresso.webp" alt="Noora espresso in a navy double-wall cup" loading="lazy" />
+            <div class="drink__meta"><h3>Espresso</h3><p>Rich, velvety crema. Our specialty roast at its most concentrated.</p></div>
+          </article>
+          <article class="drink" data-tilt>
+            <span class="drink__num">02</span>
+            <img src="/img/cup-americano.webp" alt="Noora americano in a navy cup" loading="lazy" />
+            <div class="drink__meta"><h3>Americano</h3><p>Clean and bold, stretched long with hot water for slow sipping.</p></div>
+          </article>
+          <article class="drink" data-tilt>
+            <span class="drink__num">03</span>
+            <img src="/img/cup-latte.webp" alt="Noora latte with heart latte art" loading="lazy" />
+            <div class="drink__meta"><h3>Latte</h3><p>Silky steamed milk and espresso, finished with hand-poured art.</p></div>
+          </article>
+          <article class="drink" data-tilt>
+            <span class="drink__num">04</span>
+            <img src="/img/cup-spanish.webp" alt="Noora Spanish latte in a cup with the Noora mark" loading="lazy" />
+            <div class="drink__meta"><h3>Spanish Latte</h3><p>Sweet, creamy and comforting — a house favourite across Doha.</p></div>
+          </article>
+          <article class="drink drink--cta">
+            <p>Hungry for more?</p>
+            <a href="#" class="btn btn--navy magnetic" data-cursor="Menu"><span>See the full menu</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATIONS -->
+    <section class="loc" id="branches">
+      <div class="loc__pin">
+        <div class="loc__stage">
+          <img class="loc__scene" src="/img/scene.webp" alt="Doha West Bay skyline with a winding elevated road" loading="lazy" />
+        </div>
+        <div class="loc__fade"></div>
+        <div class="loc__stage loc__stage--fg">
+          <div class="loc__truck"><img src="/img/truck.webp" alt="Noora Cafe delivery truck" /></div>
+          <img class="loc__box b1" src="/img/box.webp" alt="" aria-hidden="true" />
+          <img class="loc__box b2" src="/img/box.webp" alt="" aria-hidden="true" />
+          <img class="loc__box b3" src="/img/box.webp" alt="" aria-hidden="true" />
+          <img class="loc__box b4" src="/img/box.webp" alt="" aria-hidden="true" />
+        </div>
+        <div class="container loc__content">
+          <p class="eyebrow"><i></i> Our locations</p>
+          <h2 class="loc__title">Noora is always<br />around the corner.</h2>
+          <p class="loc__body">Eight branches across Qatar, from West Bay to Al Wakra. Find your nearest Noora for freshly baked pastries and specialty coffee.</p>
+          <div class="loc__chips"></div>
+          <div class="loc__ctas">
+            <a href="/branches" class="btn btn--navy btn--arrow magnetic" data-cursor="Go"><span>View all branches</span><i class="btn__arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+            <a href="/branches#nearest" class="link-u"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M3 11l18-8-8 18-2-8-8-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Find the nearest one</span></a>
+          </div>
+        </div>
+        <div class="phone" aria-label="Map of Noora branches">
+          <div class="phone__screen">
+            <div class="phone__status"><span>9:41</span><i class="phone__island"></i><span class="phone__icons"><b></b><b></b><b></b></span></div>
+            <div class="phone__search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Noora branches near you</div>
+            <svg class="map" viewBox="0 0 306 652" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path d="M306 0 H250 C246 60 262 110 240 170 C222 220 236 262 222 300 C210 330 186 338 190 372 C194 410 232 424 226 470 C220 520 196 560 214 652 H306 Z" fill="#CFE2EE"/>
+              <g stroke="#fff" stroke-linecap="round" fill="none">
+                <path d="M-10 250 C60 260 120 300 205 335" stroke-width="7"/><path d="M40 -10 C70 120 100 220 120 330 C135 420 150 520 170 670" stroke-width="7"/>
+                <path d="M-10 430 C80 410 150 380 205 360" stroke-width="5"/><path d="M150 -10 C160 90 180 160 200 240" stroke-width="5"/>
+                <path d="M-10 120 C60 150 140 170 230 175" stroke-width="4"/><path d="M60 560 C110 540 160 520 220 520" stroke-width="4"/>
+                <path d="M90 300 C80 360 60 420 20 470" stroke-width="3"/><path d="M190 372 C160 300 150 250 150 180" stroke-width="3"/>
+              </g>
+              <g fill="#DCEBD3"><rect x="60" y="180" width="46" height="34" rx="8"/><rect x="128" y="420" width="38" height="44" rx="8"/><rect x="20" y="330" width="40" height="30" rx="8"/></g>
+              <path class="map__route" fill="none" stroke="#8CCB5E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d=""/>
+              <g class="map__pins"></g>
+            </svg>
+            <div class="phone__card">
+              <span class="phone__card-k">NEXT STOP</span>
+              <strong class="phone__card-t">Noora Cafe, Al Dafna</strong>
+              <span class="phone__card-s"><b class="phone__card-n">1</b> of 8 branches across Qatar</span>
+              <a href="/branches" class="phone__card-btn">Get directions</a>
+            </div>
+          </div>
+        </div>
+        <div class="loc__progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <a class="wa" href="https://wa.me/97430682006" target="_blank" rel="noopener" aria-label="Chat with Noora on WhatsApp" data-cursor="Chat">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M3.8 20.2l1.2-4.3A8.3 8.3 0 1 1 8.1 19z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 8.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c.6 1.1 1.5 2 2.6 2.6l.6-.5c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .5-.4.7-.5.3-1.2.5-2 .3-2.5-.7-4.6-2.8-5.3-5.3-.2-.8 0-1.5.3-2z" fill="#fff"/></svg>
+  </a>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
