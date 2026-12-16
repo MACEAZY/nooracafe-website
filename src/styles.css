@@ -340,8 +340,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- branches page ---------- */
 .page-hero { position: relative; background: var(--navy); color: #fff; padding: 190px 0 90px; overflow: hidden; }
 .page-hero .container { position: relative; z-index: 2; }
-.page-hero h1 { max-width: 7.6em; margin: 16px 0 18px; font-family: var(--f-head); font-weight: 800; font-size: clamp(44px, 7vw, 104px); line-height: .98; letter-spacing: -0.03em; }
-.page-hero p { margin: 0; max-width: 34em; color: rgba(255, 255, 255, .72); font-size: 18px; line-height: 1.6; }
+.page-hero__bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: .2; pointer-events: none; }
+.page-hero h1 { max-width: 7.6em; margin: 16px 0 18px; font-family: var(--f-logo); font-weight: 700; font-size: clamp(40px, 7.22vw, 104px); line-height: .98; letter-spacing: -0.03em; }
+.page-hero h1 { max-width: none; }
+.page-hero p { margin: 0; max-width: 35em; color: rgba(255, 255, 255, .72); font-family: var(--f-logo); font-weight: 400; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.6; }
 .blist { padding: clamp(60px, 8vw, 120px) 0; }
 .cflow { position: relative; padding: clamp(36px, 5vw, 64px) clamp(16px, 3vw, 40px) clamp(32px, 4vw, 48px); border-radius: clamp(28px, 4vw, 48px); background: linear-gradient(180deg, #eceaf4 0%, #f4f3f9 100%); overflow: hidden; }
 .cflow__head { position: relative; z-index: 20; text-align: center; max-width: 620px; margin: 0 auto; }
