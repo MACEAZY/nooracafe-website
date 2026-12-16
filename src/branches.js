@@ -1,7 +1,9 @@
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/hanken-grotesk';
+import '@fontsource/montserrat/400.css';
 import '@fontsource/montserrat/500.css';
 import '@fontsource/montserrat/600.css';
+import '@fontsource/montserrat/700.css';
 import './styles.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';

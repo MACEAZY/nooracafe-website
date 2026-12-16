@@ -8,14 +8,14 @@ export const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').mat
 export const FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 export const BRANCHES = [
-  { name: 'Al Dafna', geo: [25.3203, 51.531], full: 'Al Dafna – Al Areen Tower', area: 'West Bay, Doha', map: [206, 340] },
-  { name: 'Al Gharafa', geo: [25.346, 51.446], full: 'Al Gharafa', area: 'Al Gharafa, Al Rayyan', map: [92, 300] },
-  { name: 'The Commercial Avenue', geo: [25.337, 51.464], full: 'The Commercial Avenue', area: 'Al Gharafa, Doha', map: [54, 252] },
-  { name: 'Al Kheesa', geo: [25.396, 51.47], full: 'Al Kheesa', area: 'Umm Salal', map: [112, 212] },
-  { name: 'UDST', geo: [25.372, 51.491], full: 'UDST', area: 'Duhail, Doha', map: [168, 196] },
-  { name: 'Al Khor', geo: [25.683, 51.497], full: 'Al Khor', area: 'Al Khor City', map: [214, 118] },
-  { name: 'Al Rayyan', geo: [25.292, 51.424], full: 'Al Rayyan', area: 'Al Rayyan', map: [38, 386] },
-  { name: 'Al Wakra', geo: [25.171, 51.603], full: 'Al Wakra', area: 'Al Wakra', map: [214, 470] },
+  { name: 'Al Dafna', geo: [25.3203, 51.531], full: 'Al Dafna – Al Areen Tower', area: 'West Bay, Doha', map: [206, 349] },
+  { name: 'Al Gharafa', geo: [25.346, 51.446], full: 'Al Gharafa', area: 'Al Gharafa, Al Rayyan', map: [92, 303] },
+  { name: 'The Commercial Avenue', geo: [25.337, 51.464], full: 'The Commercial Avenue', area: 'Al Gharafa, Doha', map: [54, 264] },
+  { name: 'Al Kheesa', geo: [25.396, 51.47], full: 'Al Kheesa', area: 'Umm Salal', map: [112, 214] },
+  { name: 'UDST', geo: [25.372, 51.491], full: 'UDST', area: 'Duhail, Doha', map: [168, 198] },
+  { name: 'Al Khor', geo: [25.683, 51.497], full: 'Al Khor', area: 'Al Khor City', map: [214, 120] },
+  { name: 'Al Rayyan', geo: [25.292, 51.424], full: 'Al Rayyan', area: 'Al Rayyan', map: [38, 371] },
+  { name: 'Al Wakra', geo: [25.171, 51.603], full: 'Al Wakra', area: 'Al Wakra', map: [214, 460] },
 ];
 
 export const CONTACT = { phones: ['+974 3068 2006', '+974 4000 1333'], email: 'info@nooracafe.com', wa: 'https://wa.me/97430682006' };
@@ -30,13 +30,17 @@ const ICON = {
   tt: '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z" fill="currentColor"/></svg>',
   wa: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M3.8 20.2l1.2-4.3A8.3 8.3 0 1 1 8.1 19z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 8.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c.6 1.1 1.5 2 2.6 2.6l.6-.5c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .5-.4.7-.5.3-1.2.5-2 .3-2.5-.7-4.6-2.8-5.3-5.3-.2-.8 0-1.5.3-2z" fill="currentColor"/></svg>',
   pin: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M6 3h12v4H6zM7 7v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V7M10 11h4M10 15h4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  store: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M4 9l1.5-5h13L20 9M4 9h16M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5.5 12v8h13v-8M10 20v-5h4v5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  van: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="6.5" cy="17" r="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="17" r="1.8" stroke="currentColor" stroke-width="1.6"/></svg>',
+  chev: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   up: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 };
 export { ICON };
 
 export function mountChrome(active = 'home') {
   const nav = [
-    ['Home', '/', 'home'], ['Our Menu', '/#menu', 'menu'], ['Branches', '/branches', 'branches'], ['Catering', '/#catering', 'catering'],
+    ['Home', '/', 'home', ''], ['Our Menu', '/#menu', 'menu', ICON.menu], ['Branches', '/branches', 'branches', ICON.store], ['Catering', '/#catering', 'catering', ICON.van],
   ];
   document.getElementById('site-header').outerHTML = `
   <header class="header" data-theme="dark">
@@ -47,8 +51,8 @@ export function mountChrome(active = 'home') {
     </div>
     <nav class="header__nav" aria-label="Main">
       <ul>
-        ${nav.map(([l, h, k]) => `<li><a href="${h}" class="nav-link ${k === active ? 'is-active' : ''}"><span>${l}</span></a></li>`).join('')}
-        <li class="lang"><button class="nav-link lang__btn" aria-haspopup="true" aria-expanded="false"><span>English</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        ${nav.map(([l, h, k, ic]) => `<li><a href="${h}" class="nav-link ${k === active ? 'is-active' : ''}" ${k === active ? 'aria-current="page"' : ''}>${k === active ? '' : ic}<span class="nav-link__t">${l}</span><i class="nav-mark" aria-hidden="true"><b></b><em></em></i></a></li>`).join('')}
+        <li class="lang"><button class="nav-link lang__btn" aria-haspopup="true" aria-expanded="false">${ICON.chev}<span>English</span></button>
           <div class="lang__menu" role="menu"><button role="menuitem" class="is-on">English</button><button role="menuitem" lang="ar">العربية</button></div></li>
       </ul>
     </nav>
@@ -60,8 +64,8 @@ export function mountChrome(active = 'home') {
   </div>`;
 
   document.getElementById('site-footer').outerHTML = `
-  <footer class="footer">
-    <div class="container footer__top">
+  <footer class="footer"><div class="footer__card">
+    <div class="footer__top">
       <div class="footer__brand">
         ${logo('footer__logo')}
         <p>Freshly baked pastries and specialty coffee, poured with care in every cup across Qatar.</p>
@@ -80,15 +84,15 @@ export function mountChrome(active = 'home') {
           <a class="link-u" href="mailto:${CONTACT.email}"><span>${CONTACT.email}</span></a><a class="link-u" href="${CONTACT.wa}" target="_blank" rel="noopener"><span>Chat on WhatsApp</span></a></div>
       </div>
     </div>
-    <div class="container footer__bottom">
-      <span>© ${new Date().getFullYear()} Noora Cafe. All rights reserved.</span>
-      <button class="totop magnetic" aria-label="Back to top">${ICON.up}<span>Back to top</span></button>
+    <div class="footer__bottom">
+      <span class="footer__copy">© ${new Date().getFullYear()} Noora Cafe. All rights reserved.</span>
+      <button class="totop magnetic" aria-label="Back to top">${ICON.up}</button>
     </div>
     <div class="footer__visual">
       <img src="/img/beans.webp" alt="" aria-hidden="true" loading="lazy" />
       <div class="footer__wordmark" aria-hidden="true"><span class="fw">N</span><span class="fw">O</span><span class="fw">O</span><span class="fw">R</span><span class="fw">A</span><span class="fw fw--mark"><i class="bar"></i><i class="dot"></i></span></div>
     </div>
-  </footer>`;
+  </div></footer>`;
 }
 
 export const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -200,7 +204,13 @@ export function initMagnetic(root = document) {
 
 /* ---------- text splitting ---------- */
 export function splitLines(el) {
-  // wrap words, then group by offsetTop into masked lines
+  // explicit <br> line breaks win; otherwise wrap words and group by offsetTop into masked lines
+  if (el.querySelector('br')) {
+    const segs = el.innerHTML.split(/<br\s*\/?>/i).map(x => x.trim()).filter(Boolean);
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    el.innerHTML = segs.map(l => `<span class="line"><span class="line__in">${l}</span></span>`).join('');
+    return el.querySelectorAll('.line__in');
+  }
   const words = el.textContent.trim().split(/\s+/);
   el.innerHTML = words.map(w => `<span class="w">${w}</span>`).join(' ');
   const spans = [...el.querySelectorAll('.w')];
@@ -231,10 +241,11 @@ export function initFooter() {
   const fws = document.querySelectorAll('.footer__wordmark .fw');
   gsap.fromTo(fws, { yPercent: 70 }, {
     yPercent: 0, ease: 'none', stagger: 0.08,
-    scrollTrigger: { trigger: '.footer__visual', start: 'top bottom', end: 'bottom bottom', scrub: 0.8 },
+    scrollTrigger: { trigger: '.footer__card', start: 'top 70%', end: 'bottom bottom', scrub: 0.8 },
   });
-  gsap.fromTo('.footer__visual img', { yPercent: -12, scale: 1.12 }, { yPercent: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.footer__visual', start: 'top bottom', end: 'bottom bottom', scrub: true } });
-  gsap.from('.footer__top > *, .footer__col', { y: 50, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: '.footer', start: 'top 75%' } });
+  gsap.fromTo('.footer__visual img', { yPercent: -8, scale: 1.12 }, { yPercent: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.footer__card', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+  gsap.from('.footer__brand, .footer__col, .footer__bottom', { y: 50, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: '.footer', start: 'top 75%' } });
+  gsap.from('.footer__card', { scale: 0.94, borderRadius: 120, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.footer', start: 'top 90%' } });
   if (FINE && !REDUCED) {
     const vis = document.querySelector('.footer__visual');
     vis?.addEventListener('pointermove', e => {

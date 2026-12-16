@@ -1,7 +1,9 @@
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/hanken-grotesk';
+import '@fontsource/montserrat/400.css';
 import '@fontsource/montserrat/500.css';
 import '@fontsource/montserrat/600.css';
+import '@fontsource/montserrat/700.css';
 import './styles.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -53,7 +55,7 @@ function hero(intro) {
     .from(lines, { yPercent: 115, rotate: 4, duration: 1.3, ease: 'expo.out', stagger: 0.1 }, 0.25)
     .from('.hero .reveal-up', { y: 30, autoAlpha: 0, duration: 1.1, ease: 'expo.out', stagger: 0.12 }, 0.6)
     .add(() => document.querySelector('.header').classList.add('is-in'), 0.5)
-    .from('.hero__scroll, .wa', { autoAlpha: 0, y: 20, duration: 0.8, stagger: 0.1 }, 1.1);
+    .from('.wa', { autoAlpha: 0, scale: 0.6, duration: 0.8, ease: 'back.out(2)' }, 1.1);
   intro.then(() => tl.play());
 
   // scroll parallax
@@ -156,7 +158,7 @@ function matcha() {
   thumbs.innerHTML = PRODUCTS.map((p, i) => `<button class="thumb ${i === 0 ? 'is-active' : ''}" role="tab" aria-selected="${i === 0}" aria-label="${p.name}" data-cursor="View"><img src="${p.img}" alt="" loading="lazy"/></button>`).join('');
   dots.innerHTML = PRODUCTS.map((_, i) => `<i class="${i === 0 ? 'is-on' : ''}"></i>`).join('');
   const prod = document.querySelector('.matcha__product'), title = document.querySelector('.matcha__title-inner');
-  const desc = document.querySelector('.matcha__desc'), cta = document.querySelector('.matcha__order span'), kicker = document.querySelector('.matcha__kicker');
+  const desc = document.querySelector('.matcha__desc'), cta = document.querySelector('.matcha__order span');
   const rows = document.querySelectorAll('.matcha__row span');
   let cur = 0, busy = false, timer;
   function go(i) {
@@ -166,11 +168,11 @@ function matcha() {
     dots.querySelectorAll('i').forEach((d, k) => d.classList.toggle('is-on', k === i));
     const tl = gsap.timeline({ onComplete: () => (busy = false) });
     tl.to(prod, { xPercent: -40 * dirn, rotate: -14 * dirn, scale: 0.75, autoAlpha: 0, filter: 'blur(10px)', duration: 0.5, ease: 'power3.in' })
-      .to([title, desc, kicker], { yPercent: -110, autoAlpha: 0, duration: 0.4, ease: 'power3.in', stagger: 0.04 }, 0)
+      .to([title, desc], { yPercent: -110, autoAlpha: 0, duration: 0.4, ease: 'power3.in', stagger: 0.04 }, 0)
       .to('.matcha__glow', { backgroundColor: p.glow, duration: 0.8 }, 0)
-      .add(() => { prod.src = p.img; prod.alt = `Noora ${p.name.toLowerCase()}`; title.textContent = p.name; desc.textContent = p.desc; cta.textContent = p.cta; kicker.textContent = p.kicker; rows.forEach(r => (r.textContent = p.name)); })
+      .add(() => { prod.src = p.img; prod.alt = `Noora ${p.name.toLowerCase()}`; title.textContent = p.name; desc.textContent = p.desc; cta.textContent = p.cta; rows.forEach(r => (r.textContent = p.name)); })
       .fromTo(prod, { xPercent: 40 * dirn, rotate: 14 * dirn, scale: 0.75, filter: 'blur(10px)' }, { xPercent: 0, rotate: 0, scale: 1, autoAlpha: 1, filter: 'blur(0px)', duration: 0.9, ease: 'expo.out' })
-      .fromTo([title, desc, kicker], { yPercent: 110, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.8, ease: 'expo.out', stagger: 0.06 }, '<');
+      .fromTo([title, desc], { yPercent: 110, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.8, ease: 'expo.out', stagger: 0.06 }, '<');
   }
   thumbs.addEventListener('click', e => { const b = e.target.closest('.thumb'); if (!b) return; go([...thumbs.children].indexOf(b)); restart(); });
   thumbs.addEventListener('keydown', e => {
@@ -220,7 +222,9 @@ function bar() {
 
 /* ================= LOCATIONS (scroll-driven truck) ================= */
 // Truck anchor points along the road (stage %: x, y = bottom centre, s = scale), one per branch.
-const ROAD = [[17, 90, 0.95], [28, 85, 0.9], [44, 78.5, 0.76], [56, 72.5, 0.62], [63.5, 67, 0.5], [66.5, 62.5, 0.41], [65, 58.8, 0.33], [69.5, 56.4, 0.27]];
+// right-hand lane of the elevated road (between the dashed line and the yellow edge), measured on the 1440×900 scene
+const ROAD = [[44, 91.8, 1.0], [48.5, 89.4, 0.93], [52.5, 87.5, 0.86], [56, 85.8, 0.8], [59.5, 84.3, 0.74], [62.5, 82.9, 0.69], [65, 81.6, 0.65], [67, 80.6, 0.61]];
+const TRUCK_BASE_ANGLE = -14; // slope of the truck's side panel in the render (deg)
 function catmull(p0, p1, p2, p3, t) {
   const t2 = t * t, t3 = t2 * t;
   return p1.map((_, k) => 0.5 * ((2 * p1[k]) + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3));
@@ -243,23 +247,41 @@ function locations() {
   const truck = document.querySelector('.loc__truck'), stage = document.querySelector('.loc__stage');
   const cardT = document.querySelector('.phone__card-t'), cardN = document.querySelector('.phone__card-n'), cardK = document.querySelector('.phone__card-k');
   const pins = [...pinsG.querySelectorAll('.mpin')], chipEls = [...chips.children];
-  let active = -1, lastX = null;
+  let active = -1;
   const N = ROAD.length;
+  const labelsEl = document.createElement('div'); labelsEl.className = 'map__tags'; document.querySelector('.phone__screen').appendChild(labelsEl);
+  labelsEl.innerHTML = '<span class="map__tag map__tag--here"></span><span class="map__tag map__tag--next"></span>';
+  const tagHere = labelsEl.children[0], tagNext = labelsEl.children[1];
+  const putTag = (el, b, txt, side) => {
+    el.textContent = txt; el.style.left = (b.map[0] / 306 * 100) + '%'; el.style.top = (b.map[1] / 652 * 100) + '%';
+    gsap.set(el, side === 'left' ? { xPercent: -100, x: -12, yPercent: -60, transformOrigin: 'right center' } : { xPercent: 0, x: 12, yPercent: -100, transformOrigin: 'left bottom' });
+  };
   function setActive(i) {
     if (i === active) return; active = i;
+    const cur = BRANCHES[i], nxt = BRANCHES[i + 1];
+    putTag(tagHere, cur, `You are here · ${cur.name.replace('The ', '')}`, cur.map[0] > 150 ? 'left' : 'right');
+    if (nxt) {
+      const hs = cur.map[0] > 150 ? 'left' : 'right'; let ns = nxt.map[0] > 150 ? 'left' : 'right';
+      if (ns === hs && Math.abs(nxt.map[1] - cur.map[1]) < 40) ns = hs === 'left' ? 'right' : 'left';
+      putTag(tagNext, nxt, `Next stop · ${nxt.name.replace('The ', '')}`, ns); tagNext.style.opacity = 1;
+    } else tagNext.style.opacity = 0;
+    gsap.fromTo([tagHere, tagNext], { scale: 0.7, autoAlpha: 0 }, { scale: 1, autoAlpha: (k) => (k === 1 && !nxt ? 0 : 1), duration: 0.5, ease: 'back.out(2)', stagger: 0.08 });
     pins.forEach((p, k) => { p.classList.toggle('is-active', k === i); p.classList.toggle('is-done', k < i); });
     chipEls.forEach((c, k) => c.classList.toggle('is-active', k === i));
     const b = BRANCHES[i];
     gsap.timeline().to('.phone__card-t, .phone__card-s', { yPercent: -40, autoAlpha: 0, duration: 0.18, ease: 'power2.in' })
-      .add(() => { cardT.textContent = `Noora Cafe, ${b.name}`; cardN.textContent = i + 1; cardK.textContent = i === 0 ? 'YOU ARE HERE' : i === N - 1 ? 'FINAL STOP' : 'NOW ARRIVING'; })
+      .add(() => { const nb = BRANCHES[Math.min(N - 1, i + 1)]; cardT.textContent = `Noora Cafe, ${i === N - 1 ? b.name : nb.name}`; cardN.textContent = i + 1; cardK.textContent = i === N - 1 ? 'FINAL STOP' : 'NEXT STOP'; })
       .fromTo('.phone__card-t, .phone__card-s', { yPercent: 40 }, { yPercent: 0, autoAlpha: 1, duration: 0.4, ease: 'expo.out' });
   }
   function place(u) {
     const [x, y, s] = roadAt(u);
     const w = stage.clientWidth, h = stage.clientHeight;
     const px = (x / 100) * w, py = (y / 100) * h;
-    const dx = lastX === null ? 0 : px - lastX; lastX = px;
-    gsap.set(truck, { x: px, y: py, xPercent: -50, yPercent: -90, scale: s, rotate: gsap.utils.clamp(-6, 6, -dx * 0.6) });
+    // align the truck with the lane direction at this point of the road
+    const a = roadAt(Math.max(0, u - 0.05)), b = roadAt(Math.min(N - 1, u + 0.05));
+    const ang = Math.atan2((b[1] - a[1]) * h, (b[0] - a[0]) * w) * 180 / Math.PI;
+    const rot = gsap.utils.clamp(-16, 9, ang - TRUCK_BASE_ANGLE);
+    gsap.set(truck, { x: px, y: py, xPercent: -70, yPercent: -88, scale: s, rotate: rot });
   }
   // eased progress: dwell at each branch, glide between
   const dwell = p => { const t = p * (N - 1), i = Math.floor(t), f = t - i; const e = gsap.utils.clamp(0, 1, (f - 0.18) / 0.64); return Math.min(N - 1, i + (e * e * (3 - 2 * e))); };
