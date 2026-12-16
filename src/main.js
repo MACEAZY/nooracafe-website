@@ -49,7 +49,9 @@ function preload() {
 
 /* ================= HERO ================= */
 function hero(intro) {
-  const lines = splitLines(document.querySelector('.hero__title'));
+  const titleEl = document.querySelector('.hero__title');
+  if (matchMedia('(max-width: 520px)').matches) titleEl.innerHTML = 'Delight Your<br>Senses With<br>Fresh Pastries &amp;<br>Specialty Coffee.';
+  const lines = splitLines(titleEl);
   const tl = gsap.timeline({ paused: true });
   tl.fromTo('.hero__img', { scale: 1.28 }, { scale: 1.08, duration: 2.2, ease: 'expo.out' }, 0)
     .from(lines, { yPercent: 115, rotate: 4, duration: 1.3, ease: 'expo.out', stagger: 0.1 }, 0.25)
