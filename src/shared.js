@@ -262,10 +262,12 @@ export function initReveals(root = document) {
   root.querySelectorAll('.reveal-up').forEach(el => {
     gsap.fromTo(el, { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
   });
-  root.querySelectorAll('.split-lines:not(.hero__title)').forEach(el => {
+  // measure line breaks only once the web fonts are in, otherwise lines split at the fallback font's widths
+  const split = () => root.querySelectorAll('.split-lines:not(.hero__title)').forEach(el => {
     const lines = splitLines(el);
     gsap.from(lines, { yPercent: 110, rotate: 3, duration: 1.2, ease: 'expo.out', stagger: 0.09, scrollTrigger: { trigger: el, start: 'top 85%' } });
   });
+  document.fonts ? document.fonts.ready.then(() => { split(); ScrollTrigger.refresh(); }) : split();
 }
 
 export function initFooter() {

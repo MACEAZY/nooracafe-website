@@ -1,5 +1,6 @@
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/hanken-grotesk';
+import '@fontsource-variable/inter';
 import '@fontsource/montserrat/400.css';
 import '@fontsource/montserrat/500.css';
 import '@fontsource/montserrat/600.css';
@@ -15,15 +16,11 @@ requestAnimationFrame(() => document.querySelector('.header').classList.add('is-
 
 // hero
 const lines = splitLines(document.querySelector('.ct-hero__title'));
-const tl = gsap.timeline({ delay: 0.1 });
-tl.from(lines, { yPercent: 115, rotate: 3, duration: 1.3, ease: 'expo.out', stagger: 0.1 })
-  .from('.ct-hero__sub, .ct-hero__ctas, .ct-hero__facts li', { y: 30, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: 0.08 }, 0.35)
-  .from('.ct-hero__media', { clipPath: 'inset(12% 12% 12% 12% round 40px)', scale: 1.08, duration: 1.6, ease: 'expo.out' }, 0)
-  .from('.ct-chip', { scale: 0.5, autoAlpha: 0, duration: 0.9, ease: 'back.out(1.8)', stagger: 0.12 }, 0.7);
-if (!REDUCED) {
-  gsap.utils.toArray('.ct-chip').forEach((c, i) => gsap.to(c, { y: i % 2 ? 10 : -10, duration: 2.4 + i * 0.5, yoyo: true, repeat: -1, ease: 'sine.inOut' }));
-  gsap.to('.ct-hero__img', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.ct-hero', start: 'top top', end: 'bottom top', scrub: true } });
-}
+gsap.timeline({ delay: 0.1 })
+  .from('.ct-hero__bg', { scale: 1.12, autoAlpha: 0, duration: 1.6, ease: 'expo.out' }, 0)
+  .from(lines, { yPercent: 115, rotate: 3, duration: 1.3, ease: 'expo.out', stagger: 0.1 }, 0.1)
+  .from('.ct-hero__sub, .ct-hero__ctas', { y: 30, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: 0.08 }, 0.35);
+if (!REDUCED) gsap.to('.ct-hero__bg', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.ct-hero', start: 'top top', end: 'bottom top', scrub: true } });
 
 // occasions
 gsap.from('.ct-occ__card', { y: 90, autoAlpha: 0, duration: 1.2, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: '.ct-occ__grid', start: 'top 85%' } });

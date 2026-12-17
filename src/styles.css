@@ -101,8 +101,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .header__logo { justify-self: center; }
 .header__nav { position: relative; display: flex; justify-content: center; height: 71px; align-items: center; transition: background-color .4s, color .4s, height .5s var(--ease); }
 .header__nav::after { content: ''; position: absolute; left: 44px; right: 44px; bottom: 0; height: 1px; background: rgba(226, 228, 231, .35); transition: opacity .4s; }
-.header__nav ul { display: flex; align-items: center; gap: 22px; margin: 0; padding: 0; list-style: none; }
-.nav-link { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 6px 2px 10px; font-size: 16px; font-weight: 500; letter-spacing: -0.03em; color: inherit; opacity: .86; transition: opacity .3s; }
+.header__nav ul { display: flex; align-items: center; gap: 30px; margin: 0; padding: 0; list-style: none; }
+.nav-link { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 6px 0 10px; font-size: 16px; font-weight: 500; letter-spacing: -0.03em; color: inherit; opacity: .86; transition: opacity .3s; }
 .nav-link svg { flex: 0 0 auto; }
 .nav-link:hover, .nav-link.is-active { opacity: 1; }
 /* active state mirrors the logo mark: a bar under the word with the diamond beside it */
@@ -164,6 +164,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .taste__body { margin: 0; max-width: 32.6em; font-family: var(--f-logo); font-weight: 500; color: var(--muted); line-height: 20px; font-size: 15px; letter-spacing: -0.03em; }
 .taste__pills { display: flex; flex-wrap: wrap; gap: 10px; }
 
+
+/* ---------- catering hero — Figma "Hero" (76:628) ---------- */
+.ct-hero { position: relative; background: var(--navy); color: #fff; padding-top: 131px; }
+.ct-hero__box { --u: calc(100vw / 1440); position: relative; overflow: hidden; min-height: max(360px, calc(459 * var(--u))); padding: max(56px, calc(80 * var(--u))) max(20px, calc(110 * var(--u))) max(64px, calc(100 * var(--u))); display: flex; align-items: flex-start; }
+.ct-hero__bg { position: absolute; left: 0; top: -35.5%; width: 100%; height: 251%; object-fit: cover; opacity: .14; pointer-events: none; }
+.ct-hero__copy { position: relative; z-index: 1; max-width: 822px; }
+.ct-hero__title { margin: 0 0 20px; font-family: var(--f-logo); font-weight: 700; font-size: max(32px, calc(42 * var(--u))); line-height: 1.22; letter-spacing: -0.03em; }
+.ct-hero__sub { margin: 0; font-family: var(--f-logo); font-weight: 400; font-size: max(18px, calc(28 * var(--u))); line-height: 1.5; letter-spacing: -0.01em; }
+.ct-hero__ctas { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 30px; }
+.ct-hero__ctas .btn { justify-content: center; min-width: 157px; height: 52px; padding: 8px 14px 8px 12px; gap: 6px; font-family: 'Inter Variable', Inter, var(--f-body); font-weight: 700; font-size: 12px; letter-spacing: 0; }
+.ct-hero__ctas .btn--light { color: var(--accent); }
+.btn--wa { background: #3fc350; color: #fff; }
+.btn--wa::before { background: #fff; }
+.btn--wa:hover { color: #1f7a2c; }
+.btn--wa svg { position: relative; z-index: 1; width: 16px; height: 16px; flex: none; }
+@media (max-width: 900px) { .ct-hero { padding-top: 76px; } }
+@media (max-width: 600px) { .ct-hero__ctas { gap: 12px; } .ct-hero__ctas .btn { flex: 1; min-width: 0; } }
 
 /* ---------- bento (brand story) — Figma "Bento — Brand Story" ---------- */
 .bento { position: relative; background: var(--paper); padding: 60px clamp(20px, 6.95vw, 100px); }
@@ -498,9 +515,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
    ===================================================================== */
 .mn2-page { background: #f5f7fa; }
 .mn2-hero { position: relative; background: var(--navy); color: #fff; padding-top: 131px; }
-.mn2-hero__box { --u: calc(100vw / 1440); position: relative; overflow: hidden; height: max(300px, calc(418 * var(--u))); padding: calc(110 * var(--u)) 0 0 calc(110 * var(--u)); }
-.mn2-hero__art { position: absolute; left: calc(-15 * var(--u)); top: calc(-149 * var(--u)); width: calc(1434 * var(--u)); height: calc(600 * var(--u)); max-width: none; object-fit: cover; pointer-events: none; will-change: transform; }
-.mn2-hero__title { position: relative; z-index: 1; margin: 0; max-width: 13.6em; font-family: var(--f-logo); font-weight: 400; font-size: max(24px, calc(42 * var(--u))); line-height: 1.219; letter-spacing: -0.03em; }
+.mn2-hero__box { --u: calc(100vw / 1440); position: relative; overflow: hidden; height: max(300px, calc(418 * var(--u))); padding: calc(80 * var(--u)) calc(110 * var(--u)) 0; }
+.mn2-hero__art { position: absolute; left: 0; top: calc(-132 * var(--u)); width: 100%; height: calc(600 * var(--u)); max-width: none; object-fit: cover; pointer-events: none; will-change: transform; }
+.mn2-hero__title { position: relative; z-index: 1; margin: 0 0 22px; font-family: var(--f-logo); font-weight: 700; font-size: max(30px, calc(42 * var(--u))); line-height: 1.22; letter-spacing: -0.03em; }
+.mn2-hero__sub { position: relative; z-index: 1; margin: 0; max-width: 18.8em; font-family: var(--f-logo); font-weight: 400; font-size: max(20px, calc(36 * var(--u))); line-height: 1.278; letter-spacing: -0.01em; }
 
 .mn2-menu { padding: 100px 80px 40px; }
 .mn2-row { display: grid; grid-template-columns: minmax(0, 894px) 348px; gap: 14px; align-items: center; max-width: 1280px; margin: 0 auto; }
@@ -668,24 +686,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* =====================================================================
    CATERING PAGE
    ===================================================================== */
-.ct-hero { position: relative; overflow: hidden; background: var(--navy); color: #fff; padding: clamp(160px, 14vw, 210px) 0 clamp(70px, 7vw, 110px); }
-.ct-hero__grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 5vw, 90px); align-items: center; }
-.ct-hero__title { margin: 0; font-family: var(--f-logo); font-weight: 700; font-size: clamp(42px, 5.6vw, 96px); line-height: 1.02; letter-spacing: -0.035em; }
-.ct-hero__sub { margin: 24px 0 32px; max-width: 30em; font-family: var(--f-logo); font-size: clamp(15px, 1.2vw, 19px); line-height: 1.65; color: rgba(255, 255, 255, .74); }
-.ct-hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-.ct-hero__ctas .btn { height: 54px; padding: 0 30px; }
-.btn--wa { background: #25d366; color: #04210f; }
-.btn--wa::before { background: #fff; }
-.ct-hero__facts { display: flex; flex-wrap: wrap; gap: clamp(20px, 3vw, 48px); margin: clamp(36px, 4vw, 60px) 0 0; padding: 26px 0 0; list-style: none; border-top: 1px solid rgba(255, 255, 255, .14); }
-.ct-hero__facts li { display: grid; gap: 4px; max-width: 150px; }
-.ct-hero__facts b { font: 700 clamp(28px, 2.6vw, 40px)/1 var(--f-logo); }
-.ct-hero__facts span { font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, .62); }
-.ct-hero__media { position: relative; aspect-ratio: 4 / 4.2; border-radius: 40px; overflow: hidden; clip-path: inset(0 0 0 0 round 40px); }
-.ct-hero__img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; object-position: 38% 50%; }
-.ct-chip { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; background: rgba(255, 255, 255, .9); color: var(--navy); font: 600 14px var(--f-logo); box-shadow: 0 16px 34px -14px rgba(0, 0, 0, .5); backdrop-filter: blur(8px); white-space: nowrap; }
-.ct-chip--a { left: 22px; top: 24px; }
-.ct-chip--b { right: 22px; top: 44%; }
-.ct-chip--c { left: 30px; bottom: 28px; }
 .ct-sec-head { display: grid; gap: 14px; max-width: 760px; margin-bottom: clamp(36px, 4vw, 60px); }
 .ct-sec-head p { margin: 0; font-size: 17px; color: var(--muted); }
 .ct-h2 { margin: 0; font-family: var(--f-logo); font-weight: 700; font-size: clamp(32px, 4vw, 64px); line-height: 1.05; letter-spacing: -0.03em; color: var(--ink); }
@@ -741,8 +741,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ct-err { grid-column: 1 / -1; margin: 0; color: #ffb4b4; font-size: 14px; }
 .ct-submit { grid-column: 1 / -1; justify-self: start; height: 54px; padding: 0 34px; margin-top: 6px; }
 @media (max-width: 900px) {
-  .ct-hero__grid, .ct-menu__grid, .ct-form__card { grid-template-columns: 1fr; }
-  .ct-hero__media { aspect-ratio: 4 / 3.4; }
+  .ct-menu__grid, .ct-form__card { grid-template-columns: 1fr; }
   .ct-occ__grid { grid-template-columns: 1fr; }
   .ct-occ__card { aspect-ratio: 4 / 3.6; }
   .ct-occ__card:nth-child(2) { translate: none; }
@@ -754,9 +753,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .ct-steps__row span { grid-row: span 2; margin: 0; }
 }
 @media (max-width: 600px) {
-  .ct-hero { padding-top: 120px; }
-  .ct-hero__ctas .btn { flex: 1; justify-content: center; }
-  .ct-chip { height: 38px; font-size: 13px; padding: 0 14px; }
   .ct-fields { grid-template-columns: 1fr; }
   .ct-submit { justify-self: stretch; justify-content: center; }
   .ct-form { padding-left: 0; padding-right: 0; }
@@ -836,8 +832,6 @@ html[lang="ar"] .mn2-thumb__x { right: auto; left: -3px; }
 html[lang="ar"] .header__phones { justify-content: flex-end; }
 html[lang="ar"] .phone { left: auto; right: calc(50% + min(14.6vw, 210px)); }
 @media (max-width: 900px) { html[lang="ar"] .phone { right: auto; } }
-html[lang="ar"] .mn2-hero__box { padding: calc(110 * var(--u)) calc(110 * var(--u)) 0 0; }
-@media (max-width: 900px) { html[lang="ar"] .mn2-hero__box { padding: 64px 20px 56px; } }
 /* Arabic letters have taller dots and marks than Latin, so headings need more room between lines */
 html[lang="ar"] :is(h1, h2) { line-height: 1.28 !important; }
 html[lang="ar"] .bento__h--story, html[lang="ar"] .bento__h--menu { line-height: 1.32 !important; }

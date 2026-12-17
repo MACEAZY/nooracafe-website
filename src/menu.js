@@ -262,7 +262,7 @@ proceed.addEventListener('click', e => {
 
 /* ---------------- boot + motion ---------------- */
 renderGrid(false); renderOrder();
-gsap.from('.mn2-hero__title', { y: 40, autoAlpha: 0, duration: 1.2, ease: 'expo.out', delay: 0.15 });
+gsap.from('.mn2-hero__title, .mn2-hero__sub', { stagger: 0.08, y: 40, autoAlpha: 0, duration: 1.2, ease: 'expo.out', delay: 0.15 });
 gsap.from('.mn2-hero__art', { scale: 1.06, autoAlpha: 0, duration: 1.8, ease: 'expo.out' });
 gsap.from('.mn2-cardwrap', { y: 70, autoAlpha: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.mn2-menu', start: 'top 85%' } });
 gsap.from('.mn2-panel', { y: 90, autoAlpha: 0, duration: 1.3, ease: 'expo.out', delay: 0.1, scrollTrigger: { trigger: '.mn2-menu', start: 'top 85%' } });
