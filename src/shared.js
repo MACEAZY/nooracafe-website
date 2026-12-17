@@ -234,9 +234,10 @@ export function splitLines(el) {
   return el.querySelectorAll('.line__in');
 }
 export function splitChars(el) {
-  const t = el.textContent;
+  const t = el.textContent.trim();
   el.setAttribute('aria-label', t);
-  el.innerHTML = [...t].map(ch => ch === ' ' ? '<span class="ch sp">&nbsp;</span>' : `<span class="ch" aria-hidden="true">${ch}</span>`).join('');
+  // letters animate one by one, but each word stays together so long headings can wrap between words
+  el.innerHTML = t.split(/\s+/).map(w => `<span class="ch-w" aria-hidden="true">${[...w].map(ch => `<span class="ch">${ch}</span>`).join('')}</span>`).join(' ');
   return el.querySelectorAll('.ch');
 }
 

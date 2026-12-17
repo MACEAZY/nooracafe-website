@@ -87,6 +87,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
 .line__in { display: inline-block; transform-origin: 0 100%; }
 .ch { display: inline-block; transform-origin: 50% 100%; }
+.ch-w { display: inline-block; white-space: nowrap; }
 
 /* ---------- header ---------- */
 .header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; color: #fff; transition: transform .6s var(--ease), color .4s; }
