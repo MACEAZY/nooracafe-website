@@ -7,6 +7,7 @@ import '@fontsource/montserrat/700.css';
 import './styles.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { AR } from './i18n.js';
 import { BRANCHES, ICON, slug, REDUCED, mountChrome, initScroll, initHeader, initCursor, initMagnetic, initReveals, initFooter, lenis } from './shared.js';
 
 mountChrome('branches');
@@ -43,7 +44,7 @@ function layout(instant) {
     if (d > N / 2) d -= N; if (d < -N / 2) d += N;
     const a = Math.abs(d);
     const gap = mobile ? 0.72 : 0.78;
-    const x = Math.sign(d) * (a === 0 ? 0 : w * gap + (a - 1) * w * (mobile ? 0.5 : 0.56));
+    const x = (AR ? -1 : 1) * Math.sign(d) * (a === 0 ? 0 : w * gap + (a - 1) * w * (mobile ? 0.5 : 0.56));
     const vis = a <= (mobile ? 1 : 2);
     gsap.to(c, {
       x, scale: 1 - Math.min(a, 3) * 0.14, autoAlpha: vis ? (a === 0 ? 1 : a === 1 ? 0.8 : 0.45) : 0,
@@ -59,14 +60,14 @@ function layout(instant) {
 const go = i => { active = (i + N) % N; layout(); };
 document.querySelector('.cflow__prev').addEventListener('click', () => go(active - 1));
 document.querySelector('.cflow__next').addEventListener('click', () => go(active + 1));
-stage.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(active - 1); if (e.key === 'ArrowRight') go(active + 1); });
+stage.addEventListener('keydown', e => { const k = AR ? -1 : 1; if (e.key === 'ArrowLeft') go(active - k); if (e.key === 'ArrowRight') go(active + k); });
 cards.forEach((c, i) => c.addEventListener('click', e => { if (i !== active) { e.preventDefault(); go(i); } }));
 // drag / swipe
 let sx = null, moved = false;
 stage.addEventListener('pointerdown', e => { if (e.target.closest('a')) return; sx = e.clientX; moved = false; });
 addEventListener('pointerup', e => {
   if (sx === null) return; const dx = e.clientX - sx; sx = null;
-  if (Math.abs(dx) > 40) { moved = true; go(active + (dx < 0 ? 1 : -1)); }
+  if (Math.abs(dx) > 40) { moved = true; go(active + (dx < 0 ? 1 : -1) * (AR ? -1 : 1)); }
 });
 stage.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
 addEventListener('resize', () => layout(true));

@@ -7,6 +7,7 @@ import '@fontsource/montserrat/700.css';
 import './styles.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { AR } from './i18n.js';
 import {
   REDUCED, FINE, BRANCHES, ICON, slug, mountChrome, initScroll, initHeader, initCursor, initMagnetic,
   splitLines, splitChars, initReveals, initFooter, lenis,
@@ -50,7 +51,7 @@ function preload() {
 /* ================= HERO ================= */
 function hero(intro) {
   const titleEl = document.querySelector('.hero__title');
-  if (matchMedia('(max-width: 520px)').matches) titleEl.innerHTML = 'Delight Your<br>Senses With<br>Fresh Pastries &amp;<br>Specialty Coffee.';
+  if (!AR && matchMedia('(max-width: 520px)').matches) titleEl.innerHTML = 'Delight Your<br>Senses With<br>Fresh Pastries &amp;<br>Specialty Coffee.';
   const lines = splitLines(titleEl);
   const tl = gsap.timeline({ paused: true });
   tl.fromTo('.hero__img', { scale: 1.28 }, { scale: 1.08, duration: 2.2, ease: 'expo.out' }, 0)
@@ -150,9 +151,9 @@ function bar() {
   const mm = gsap.matchMedia();
   mm.add('(min-width: 901px)', () => {
     const dist = () => track.scrollWidth - innerWidth + 80;
-    const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.brew', pin: '.brew__pin', start: 'top top', end: () => '+=' + dist(), scrub: 0.8, invalidateOnRefresh: true } });
+    const tw = gsap.to(track, { x: () => (AR ? 1 : -1) * dist(), ease: 'none', scrollTrigger: { trigger: '.brew', pin: '.brew__pin', start: 'top top', end: () => '+=' + dist(), scrub: 0.8, invalidateOnRefresh: true } });
     track.querySelectorAll('.drink__media img').forEach(img => {
-      gsap.fromTo(img, { xPercent: -3, scale: 1.07 }, { xPercent: 3, scale: 1.07, ease: 'none', scrollTrigger: { trigger: img.closest('.drink'), containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } });
+      gsap.fromTo(img, { xPercent: -3, scale: 1.07 }, { xPercent: 3, scale: 1.07, ease: 'none', scrollTrigger: { trigger: img.closest('.drink'), containerAnimation: tw, start: AR ? 'right left' : 'left right', end: AR ? 'left right' : 'right left', scrub: true } });
     });
   });
   if (FINE && !REDUCED) document.querySelectorAll('[data-tilt]').forEach(c => {

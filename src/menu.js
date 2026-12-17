@@ -9,6 +9,7 @@ import './styles.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { lenis, REDUCED, CONTACT, BRANCHES, mountChrome, initScroll, initHeader, initMagnetic, initReveals, initFooter } from './shared.js';
+import { AR, t as tt, tIng } from './i18n.js';
 import { COLD, MATCHA, ICE, BREAKFAST, SWEETS, HEALTHY, GATHERING, SALADS, MERCH } from './menu-data.js';
 
 mountChrome('menu');
@@ -86,13 +87,13 @@ function cardHTML(it, i) {
   return `<article class="mn2-prod" data-id="${it.id}">
     <div class="mn2-prod__tile">${media}</div>
     <h3 class="mn2-prod__name">${esc(it.n)}</h3>
-    <p class="mn2-prod__ing">${esc(it.ing).replace('\n', '<br>')}</p>
+    <p class="mn2-prod__ing">${(AR && tIng(it.ing)) || esc(it.ing).replace('\n', '<br>')}</p>
     <div class="mn2-prod__foot"><span class="mn2-prod__price">${price}</span>${action}${opts}</div>
   </article>`;
 }
 function renderGrid(animate) {
   const t = term.trim().toLowerCase();
-  const list = t ? ALL.filter(x => (x.n + ' ' + x.ing).toLowerCase().includes(t)) : ITEMS[cat];
+  const list = t ? ALL.filter(x => (x.n + ' ' + x.ing + (AR ? ' ' + tt(x.n) + ' ' + (tIng(x.ing) || '') : '')).toLowerCase().includes(t)) : ITEMS[cat];
   title.textContent = t ? 'Search results' : cat;
   if (!t && !list) {
     grid.innerHTML = `<div class="mn2-soon"><div class="mn2-soon__art">${PH}</div><h3>${esc(cat)} is coming to the website soon</h3><p>The full ${esc(cat.toLowerCase())} selection is available at every branch. Message us for today’s line-up.</p><a class="mn2-soon__btn" href="${CONTACT.wa}?text=${encodeURIComponent(`Hi Noora! What ${cat} do you have today?`)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>`;

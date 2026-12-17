@@ -786,3 +786,62 @@ html.is-leaving body { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { body { animation: none; } html.is-leaving body { transition: none; } }
 html.loc-open .mn2-bag.is-on { translate: -50% 140%; }
 
+
+/* ================= Arabic (right-to-left) ================= */
+.drawer__lang { display: none; }
+@media (max-width: 1100px) {
+  .drawer__lang { display: flex; gap: 8px; margin-top: 28px; }
+  .drawer__lang button { height: 40px; padding: 0 18px; border-radius: 999px; font: 600 15px var(--f-body); color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; opacity: .6; }
+  .drawer__lang button.is-on { opacity: 1; background: #fff; color: var(--navy); box-shadow: none; }
+  .drawer__lang button[lang="ar"] { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+}
+.lang__menu button[lang="ar"] { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+html[lang="ar"] {
+  --f-head: 'IBM Plex Sans Arabic', 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --f-body: 'IBM Plex Sans Arabic', 'DM Sans Variable', system-ui, sans-serif;
+  --f-logo: 'IBM Plex Sans Arabic', 'Montserrat', sans-serif;
+}
+/* joined Arabic letters must never be spaced apart */
+html[lang="ar"] body * { letter-spacing: 0 !important; }
+/* the wordmark, phone numbers and emails stay left-to-right */
+html[lang="ar"] .logo, html[lang="ar"] .loader__logo, html[lang="ar"] .footer__wordmark { direction: ltr; }
+html[lang="ar"] .logo__word, html[lang="ar"] .loader__word, html[lang="ar"] .fw { font-family: 'Montserrat', sans-serif; }
+html[lang="ar"] .logo__word { letter-spacing: 0.5em !important; }
+html[lang="ar"] .loader__word span, html[lang="ar"] .fw { letter-spacing: inherit !important; }
+html[lang="ar"] .header__phones, html[lang="ar"] a[href^="tel:"], html[lang="ar"] a[href^="mailto:"], html[lang="ar"] .header__mail { direction: ltr; unicode-bidi: isolate; }
+html[lang="ar"] .lang__menu { right: auto; left: 0; }
+html[lang="ar"] .lang__menu button, html[lang="ar"] .phone__result { text-align: right; }
+html[lang="ar"] .header__phones svg { margin-right: 4px; }
+html[lang="ar"] .nav-link.is-active { margin-right: 0; margin-left: 16px; }
+html[lang="ar"] .nav-link.is-active .nav-mark { right: -3px; left: -19px; }
+html[lang="ar"] .nav-link.is-active .nav-mark em { right: auto; left: 3px; }
+html[lang="ar"] .nav-mark b { transform-origin: right; }
+html[lang="ar"] .btn--arrow { padding-right: 29px; padding-left: 8px; }
+html[lang="ar"] .btn__arrow svg, html[lang="ar"] .ccard__dir i svg { transform: scaleX(-1); }
+html[lang="ar"] .drink__num { left: auto; right: 14px; }
+html[lang="ar"] .footer__cols { padding-left: 0; padding-right: 5vw; }
+html[lang="ar"] .cflow__chip-imgs img + img { margin-left: 0; margin-right: -10px; }
+html[lang="ar"] .mn2-cardwrap { padding-right: 0; padding-left: 14px; }
+html[lang="ar"] .mn2-cardwrap::before { left: 0; right: 14px; }
+html[lang="ar"] .mn2-titlerow { padding-right: 0; padding-left: 52px; }
+html[lang="ar"] .mn2-loc__menu, html[lang="ar"] .mn2-opts { right: auto; left: 0; }
+html[lang="ar"] .mn2-cats { padding-right: 0; padding-left: 32px; mask-image: linear-gradient(270deg, #000 calc(100% - 48px), transparent); -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 48px), transparent); }
+html[lang="ar"] .mn2-prod__foot { padding-right: 0; padding-left: 4px; }
+html[lang="ar"] .mn2-added, html[lang="ar"] .mn2-pill--ask { margin-right: 0; margin-left: -4px; }
+html[lang="ar"] .mn2-lines li span:nth-child(3) { text-align: left; }
+html[lang="ar"] .mn2-inv__clear { margin-right: 0; margin-left: -5px; }
+html[lang="ar"] .mn2-thumb em { left: auto; right: 4px; }
+html[lang="ar"] .mn2-thumb__x { right: auto; left: -3px; }
+@media (max-width: 1100px) { html[lang="ar"] .mn2-cardwrap { padding-left: 0; } html[lang="ar"] .mn2-titlerow { padding-left: 18px; } html[lang="ar"] .footer__cols { padding-right: 0; } }
+html[lang="ar"] .header__phones { justify-content: flex-end; }
+html[lang="ar"] .phone { left: auto; right: calc(50% + min(14.6vw, 210px)); }
+@media (max-width: 900px) { html[lang="ar"] .phone { right: auto; } }
+html[lang="ar"] .mn2-hero__box { padding: calc(110 * var(--u)) calc(110 * var(--u)) 0 0; }
+@media (max-width: 900px) { html[lang="ar"] .mn2-hero__box { padding: 64px 20px 56px; } }
+/* Arabic letters have taller dots and marks than Latin, so headings need more room between lines */
+html[lang="ar"] :is(h1, h2) { line-height: 1.28 !important; }
+html[lang="ar"] .bento__h--story, html[lang="ar"] .bento__h--menu { line-height: 1.32 !important; }
+html[lang="ar"] input[type="tel"] { direction: ltr; text-align: right; }
+@media (max-width: 1100px) { html[lang="ar"] .burger { right: auto; left: var(--pad); } }
+html[lang="ar"] .mn2-card { padding: 30px 32px 30px 0; }
+@media (max-width: 700px) { html[lang="ar"] .mn2-card { padding: 22px 18px 22px 0; } }

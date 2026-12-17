@@ -1,3 +1,8 @@
+import '@fontsource/ibm-plex-sans-arabic/400.css';
+import '@fontsource/ibm-plex-sans-arabic/500.css';
+import '@fontsource/ibm-plex-sans-arabic/600.css';
+import '@fontsource/ibm-plex-sans-arabic/700.css';
+import { AR, setLang, startI18n } from './i18n.js';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
@@ -52,14 +57,15 @@ export function mountChrome(active = 'home') {
     <nav class="header__nav" aria-label="Main">
       <ul>
         ${nav.map(([l, h, k, ic]) => `<li><a href="${h}" class="nav-link ${k === active ? 'is-active' : ''}" ${k === active ? 'aria-current="page"' : ''}>${k === active ? '' : ic}<span class="nav-link__t">${l}</span><i class="nav-mark" aria-hidden="true"><b></b><em></em></i></a></li>`).join('')}
-        <li class="lang"><button class="nav-link lang__btn" aria-haspopup="true" aria-expanded="false">${ICON.chev}<span>English</span></button>
-          <div class="lang__menu" role="menu"><button role="menuitem" class="is-on">English</button><button role="menuitem" lang="ar">العربية</button></div></li>
+        <li class="lang" data-no-i18n><button class="nav-link lang__btn" aria-haspopup="true" aria-expanded="false">${ICON.chev}<span>${AR ? 'العربية' : 'English'}</span></button>
+          <div class="lang__menu" role="menu"><button role="menuitem" lang="en" data-lang="en" class="${AR ? '' : 'is-on'}">English</button><button role="menuitem" lang="ar" data-lang="ar" class="${AR ? 'is-on' : ''}">العربية</button></div></li>
       </ul>
     </nav>
     <button class="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
   </header>
   <div class="drawer" aria-hidden="true">
     <nav>${nav.map(([l, h], i) => `<a href="${h}" style="--i:${i}">${l}</a>`).join('')}</nav>
+    <div class="drawer__lang" data-no-i18n><button type="button" data-lang="en" class="${AR ? '' : 'is-on'}" lang="en">English</button><button type="button" data-lang="ar" class="${AR ? 'is-on' : ''}" lang="ar">العربية</button></div>
     <div class="drawer__meta"><a href="tel:+97430682006">${CONTACT.phones[0]}</a><a href="mailto:${CONTACT.email}">${CONTACT.email}</a></div>
   </div>`;
 
@@ -93,6 +99,7 @@ export function mountChrome(active = 'home') {
       <div class="footer__wordmark" aria-hidden="true"><span class="fw">N</span><span class="fw">O</span><span class="fw">O</span><span class="fw">R</span><span class="fw">A</span><span class="fw fw--mark"><i class="bar"></i><i class="dot"></i></span></div>
     </div>
   </div></footer>`;
+  startI18n();
 }
 
 export const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -171,8 +178,16 @@ export function initHeader() {
   lb?.addEventListener('click', e => { e.stopPropagation(); const o = lang.classList.toggle('is-open'); lb.setAttribute('aria-expanded', String(o)); });
   document.addEventListener('click', () => { lang?.classList.remove('is-open'); lb?.setAttribute('aria-expanded', 'false'); });
   lang?.querySelectorAll('.lang__menu button').forEach(b => b.addEventListener('click', () => {
+    if ((b.dataset.lang === 'ar') === AR) return;
     lang.querySelectorAll('.lang__menu button').forEach(x => x.classList.toggle('is-on', x === b));
     lb.querySelector('span').textContent = b.textContent;
+    document.documentElement.classList.add('is-leaving');
+    setTimeout(() => setLang(b.dataset.lang), REDUCED ? 0 : 340);
+  }));
+  document.querySelectorAll('.drawer__lang button').forEach(b => b.addEventListener('click', () => {
+    if ((b.dataset.lang === 'ar') === AR) return;
+    document.documentElement.classList.add('is-leaving');
+    setTimeout(() => setLang(b.dataset.lang), REDUCED ? 0 : 340);
   }));
   // progress bar
   gsap.to('.progress span', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
@@ -220,7 +235,7 @@ export function splitLines(el) {
   // explicit <br> line breaks win; otherwise wrap words and group by offsetTop into masked lines
   if (el.querySelector('br')) {
     const segs = el.innerHTML.split(/<br\s*\/?>/i).map(x => x.trim()).filter(Boolean);
-    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    el.setAttribute('aria-label', segs.map(x => x.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&')).join(' ').replace(/\s+/g, ' ').trim());
     el.innerHTML = segs.map(l => `<span class="line"><span class="line__in">${l}</span></span>`).join('');
     return el.querySelectorAll('.line__in');
   }
@@ -237,7 +252,9 @@ export function splitChars(el) {
   const t = el.textContent.trim();
   el.setAttribute('aria-label', t);
   // letters animate one by one, but each word stays together so long headings can wrap between words
-  el.innerHTML = t.split(/\s+/).map(w => `<span class="ch-w" aria-hidden="true">${[...w].map(ch => `<span class="ch">${ch}</span>`).join('')}</span>`).join(' ');
+  // Arabic letters join up, so in Arabic each word animates as one piece
+  el.innerHTML = AR ? t.split(/\s+/).map(w => `<span class="ch-w" aria-hidden="true"><span class="ch">${w}</span></span>`).join(' ')
+    : t.split(/\s+/).map(w => `<span class="ch-w" aria-hidden="true">${[...w].map(ch => `<span class="ch">${ch}</span>`).join('')}</span>`).join(' ');
   return el.querySelectorAll('.ch');
 }
 
