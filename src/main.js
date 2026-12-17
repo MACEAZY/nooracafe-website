@@ -134,9 +134,6 @@ function ticker() {
 function taste() {
   const chars = splitChars(document.querySelector('.taste__title'));
   gsap.from(chars, { yPercent: 120, rotateX: -80, autoAlpha: 0, duration: 1.1, ease: 'expo.out', stagger: 0.035, scrollTrigger: { trigger: '.taste__title', start: 'top 85%' } });
-  const lead = document.querySelector('.scrub-words');
-  lead.innerHTML = lead.textContent.trim().split(/\s+/).map(w => `<span class="sw">${w}</span>`).join(' ');
-  gsap.fromTo(lead.querySelectorAll('.sw'), { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: lead, start: 'top 80%', end: 'bottom 45%', scrub: true } });
 }
 
 /* ================= BENTO ================= */

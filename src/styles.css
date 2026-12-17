@@ -158,9 +158,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .taste__grid { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(40px, 7vw, 120px); align-items: center; }
 .taste__art { position: relative; display: grid; place-items: center; }
 .taste__cup { position: relative; width: min(100%, 330px); height: auto; }
-.taste__copy { display: grid; gap: 22px; }
+.taste__copy { display: grid; gap: 9px; }
 .taste__title { margin: 0; font-family: var(--f-logo); font-weight: 700; font-size: clamp(44px, 4.45vw, 64px); line-height: 1.19; letter-spacing: -0.015em; color: var(--ink); perspective: 600px; }
-.taste__lead { margin: 0; font-family: var(--f-logo); font-size: clamp(20px, 1.67vw, 24px); line-height: 1.33; font-weight: 600; letter-spacing: -0.04em; color: #3a3a3a; max-width: 20.5em; }
+.taste__lead { margin: 0; font-family: var(--f-logo); font-size: clamp(16px, 1.25vw, 18px); line-height: 1.56; font-weight: 500; color: var(--ink); max-width: 28.6em; }
 .taste__body { margin: 0; max-width: 32.6em; font-family: var(--f-logo); font-weight: 500; color: var(--muted); line-height: 20px; font-size: 15px; letter-spacing: -0.03em; }
 .taste__pills { display: flex; flex-wrap: wrap; gap: 10px; }
 
@@ -174,7 +174,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .bento .btn { height: 51px; padding: 0 28px; letter-spacing: 0; align-self: flex-start; }
 
 .bento__story { grid-row: 1 / 3; background: var(--navy); color: #fff; padding: 56px 40px; }
-.bento__story-copy { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 36px; max-width: 440px; }
+.bento__story-copy { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 30px; max-width: 440px; }
 .bento__h--story { font-size: 34px; line-height: 42px; }
 .bento__p--story { font-size: 15.5px; line-height: 25px; color: rgba(255, 255, 255, .78); }
 .bento__badge { position: absolute; left: 4.7%; top: 57%; width: 90.6%; height: auto; opacity: .92; filter: brightness(0) invert(.9); pointer-events: none; }
